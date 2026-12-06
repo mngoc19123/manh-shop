@@ -1,0 +1,4 @@
+<%- include('top') %><h1>Tổng quan</h1>
+<dl class="stats"><div><dt>Đơn 30 ngày qua</dt><dd><%= Number(sales.n) %></dd></div><div><dt>Giá trị đơn, trừ đơn hủy</dt><dd><%= vnd(sales.s) %></dd></div><div><dt>Trong đó đã giao</dt><dd><%= vnd(paid.s) %></dd></div></dl>
+<h2>Đơn mới nhất</h2><%- include('order-table', { list: orders }) %>
+<h2>Sắp hết hàng</h2><% if (low.length) { %><ul class="plain"><% for (const p of low) { %><li><a href="/quan-tri/san-pham/<%= p.id %>"><%= p.name_vi %></a>: còn <%= p.stock %></li><% } %></ul><% } else { %><p>Chưa có món nào còn từ 3 trở xuống.</p><% } %><%- include('bottom') %>

@@ -1,0 +1,9 @@
+node_modules/
+data/
+.env
+.claude/settings.local.json
+# Ảnh tham khảo của tác giả khác: không đưa lên GitHub, không dùng trên web
+/*.jpg
+/*.jpeg
+/*.png
+/giao diện web/

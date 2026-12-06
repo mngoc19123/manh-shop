@@ -1,0 +1,13 @@
+<%- include('partials/top') %>
+<% const q = o => { const p = { ...f, ...o }, s = new URLSearchParams(); if (p.tale) s.set('truyen', p.tale); if (p.kind) s.set('loai', p.kind); return u('/cua-hang' + (String(s) ? '?' + s : '')); }, cur = f.tale && tale(f.tale); %>
+<section class="wrap shop-top" style="--bg:<%= cur ? cur.bg : '#fbe7a3' %>">
+  <div class="panel shop-head"><h1 class="step"><% if (cur) { %><%= cur[lang] %><% } else { %><%= t('Chọn món,', 'Pick a piece,') %> <span><%= t('chọn chuyện', 'pick a story') %></span><% } %></h1>
+    <%- cur ? tranh(`/art/emblem-${cur.slug}.webp`, { cls: 'is-emblem', w: 360, h: 360, eager: true }) : tranh('/art/roi-chim.webp', { eager: true }) %></div>
+  <nav class="tiles" aria-label="<%= t('Lọc theo truyện', 'Filter by tale') %>"><a href="<%= q({ tale: '' }) %>"<% if (!f.tale) { %> aria-current="true"<% } %>><span class="tile-all" aria-hidden="true"></span><%= t('Mọi truyện', 'All tales') %></a><% for (const x of TALES) { %><a style="--bg:<%= x.bg %>" href="<%= q({ tale: x.slug }) %>"<% if (f.tale === x.slug) { %> aria-current="true"<% } %>><img src="/art/emblem-<%= x.slug %>.webp" width="64" height="64" alt=""><%= x[lang] %></a><% } %></nav>
+</section>
+<section class="wrap shop-list">
+  <nav class="filters" aria-label="<%= t('Lọc theo loại', 'Filter by type') %>"><% for (const [k, n] of [['', t('Tất cả', 'Everything')], ['twin', 'Twin set'], ['small', t('Dưới 100.000đ', 'Under 100,000đ')], ['preorder', t('Đặt trước', 'Pre-order')]]) { %><a href="<%= q({ kind: k }) %>"<% if (f.kind === k) { %> aria-current="true"<% } %>><%= n %></a><% } %></nav>
+  <% if (list.length) { %><ul class="cards cards-mix"><% for (const p of list) { %><%- include('partials/card', { p }) %><% } %></ul>
+  <% } else { %><div class="empty"><p><%= t('Chưa có món nào khớp hai bộ lọc này.', 'Nothing matches both filters.') %></p><a class="btn" href="<%= u('/cua-hang') %>"><%= t('Bỏ lọc', 'Clear filters') %></a></div><% } %>
+</section>
+<%- include('partials/bottom') %>

@@ -1,0 +1,10 @@
+<%- include('partials/top') %>
+<section class="wrap"><div class="panel proof"><div class="story-card"><h1><%= t('Kiểm tra nguồn gốc', 'Check the origin') %></h1><p><%= t('Quét mã QR trên thẻ câu chuyện, hoặc nhập mã in bên dưới nó.', 'Scan the QR code on your story card, or type the code printed under it.') %></p>
+<form class="inline" action="<%= u('/nguon-goc') %>"><label class="sr" for="ma"><%= t('Mã trên thẻ', 'Code on the card') %></label><input id="ma" name="ma" required value="<%= code %>" placeholder="MAU-TAMCAM" autocapitalize="characters"<%- code ? ' aria-invalid="true" aria-describedby="ma-err"' : '' %>><button class="btn"><%= t('Xem', 'Look up') %></button></form>
+<% if (code) { %><p class="err" id="ma-err" role="alert"><%= t(`Không tìm thấy mã ${code}. Kiểm tra lại từng ký tự trên thẻ.`, `We could not find ${code}. Check each character on the card.`) %></p><% } %>
+<% if (sample) { %><p><a href="<%= u('/nguon-goc/' + sample.code) %>"><%= t('Xem một trang minh họa', 'See an example page') %></a></p><% } %></div></div></section>
+<section class="wrap pad facts-row"><h2><%= t('Mảnh nói gì và không nói gì', 'What we claim, and what we don’t') %></h2><dl>
+<div class="panel"><dt><%= t('Vải', 'Fabric') %></dt><dd><%= t('Mảnh trang trí là vải vụn thu từ tiệm may và xưởng nhỏ. Thân sản phẩm là canvas mộc mua mới để giữ kích thước đồng đều.', 'The decorative panels are offcuts from tailors and small workshops. The body is new plain canvas, so sizes stay consistent.') %></dd></div>
+<div class="panel"><dt><%= t('Người may', 'Makers') %></dt><dd><%= t('Trả công theo từng món hoàn thành. Tên chỉ xuất hiện khi người may đồng ý.', 'Paid per finished piece. Names appear only when the maker agrees.') %></dd></div>
+<div class="panel"><dt><%= t('Giới hạn', 'Limits') %></dt><dd><%= t('Chúng mình thu lượng vải rất nhỏ. Mảnh không giải quyết được rác thải dệt may, chỉ làm một ví dụ nhỏ có ghi chép rõ ràng.', 'We recover very small amounts. Mảnh will not solve textile waste; it is one small, documented example.') %></dd></div></dl></section>
+<%- include('partials/bottom') %>

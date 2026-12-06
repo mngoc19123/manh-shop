@@ -1,0 +1,10 @@
+<%- include('partials/top') %>
+<% const ST = U.ORDER_STATUS, steps = ['new', 'confirmed', 'making', 'shipping', 'done'], at = steps.indexOf(o.status); %>
+<section class="wrap pad-s order"><h1><%= o.status === 'new' ? t('Mảnh đã nhận đơn của bạn', 'We have your order') : t('Đơn hàng của bạn', 'Your order') %></h1>
+<p class="lead"><%= t('Mã đơn', 'Order code') %> <b class="code"><%= o.code %></b></p>
+<% if (o.status === 'new') { %><p><%= t('Mảnh sẽ gọi số', 'We will call') %> <b><%= o.phone %></b> <%= o.has_preorder ? t('để xác nhận trước khi cắt vải.', 'to confirm before we cut the fabric.') : t('để xác nhận trước khi gửi hàng.', 'to confirm before we ship.') %></p><% } %>
+<% if (o.status === 'cancelled') { %><p class="note"><b><%= t('Đơn này đã hủy.', 'This order was cancelled.') %></b></p><% } else { %><ol class="steps"><% steps.forEach((s, i) => { %><li class="<%= i < at ? 'past' : i === at ? 'now' : '' %>"<%- i === at ? ' aria-current="step"' : '' %>><%= ST[s][lang === 'en' ? 1 : 0] %></li><% }) %></ol><% } %>
+<div class="two"><div class="panel"><ul class="mini"><% for (const i of items) { %><li><span><%= (lang === 'en' && i.name_en) || i.name %> × <%= i.qty %></span><b><%= vnd(i.price * i.qty) %></b></li><% } %></ul>
+<%- include('partials/sum', { sum: o }) %></div><aside class="sum"><p><%= t('Trả tiền khi nhận hàng. Giao tới:', 'Pay on delivery. Shipping to:') %> <%= o.name %>, <%= o.address %>, <%= o.province %></p>
+<a class="btn" href="<%= u('/cua-hang') %>"><%= t('Xem thêm sản phẩm', 'Keep browsing') %></a></aside></div></section>
+<%- include('partials/bottom') %>

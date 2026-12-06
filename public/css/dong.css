@@ -1,0 +1,98 @@
+/* Chuyển động. Tranh nhiều lớp do art/build.js cắt sẵn, vị trí từng lớp ở src/scenes.json.
+   Chỉ tranh đang hiện trên màn hình mới chạy (class .live do dong.js gắn). */
+@view-transition { navigation: auto; }
+.site-head { view-transition-name: dau-trang; }
+
+/* ===== Tranh nhiều lớp ===== */
+m-tranh { display: block; position: relative; overflow: hidden; aspect-ratio: var(--R); container-type: size; }
+m-tranh.roi { overflow: visible; }
+/* Khung phủ kín ô như object-fit: cover; --px, --py là object-position */
+m-khung { --w: max(100cqw, 100cqh * var(--R)); position: absolute; width: var(--w); aspect-ratio: var(--R); left: calc((100cqw - var(--w)) * var(--px, .5)); top: calc((100cqh - var(--w) / var(--R)) * var(--py, .5)); }
+m-lop { --t: var(--w); position: absolute; display: block; transform: translate(calc(var(--mx, 0) * var(--z, 0) * 1px), calc(var(--my, 0) * var(--z, 0) * 1px)); transition: transform .5s cubic-bezier(.2, .8, .3, 1); animation: var(--d, 5s) ease-in-out calc(var(--s, 0s) * -1) infinite alternate paused; }
+m-tranh m-lop img, m-tranh m-lop canvas { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none; max-height: none !important; min-height: 0 !important; aspect-ratio: auto !important; margin: 0 !important; padding: 0; border-radius: 0 !important; background: none; box-shadow: none; filter: none; -webkit-mask: none !important; mask: none !important; animation: 1s ease-in-out infinite alternate paused; }
+.live m-lop, .live m-lop img { animation-play-state: running !important; }
+.hero-pic m-tranh, .frieze { --py: 1; } .tale-link m-tranh { --py: .2; }
+
+.k-troi { animation-name: troi; } @keyframes troi { from { translate: calc(var(--t) * var(--a, 2) / -100) 0; } to { translate: calc(var(--t) * var(--a, 2) / 100) 0; } }
+.k-lac { animation-name: lac; } @keyframes lac { from { rotate: calc(var(--a, 1) * -1deg); } to { rotate: calc(var(--a, 1) * 1deg); } }
+.k-dung { --a: 3; --d: 3.4s; animation-name: lac; }
+.k-la { --a: 8; --d: 2.8s; animation-name: lac; }
+.k-nhun { animation-name: nhun; } @keyframes nhun { to { translate: 0 calc(var(--t) * var(--a, .5) / -100); } }
+.k-tho { --d: 4s; animation-name: tho; } @keyframes tho { from { rotate: -1.1deg; } to { rotate: 1.1deg; translate: 0 calc(var(--t) * -.013); } }
+.k-bay { animation-name: bay; } @keyframes bay { 0% { translate: calc(var(--t) * -.02) calc(var(--t) * .008); rotate: -2deg; } 50% { translate: 0 calc(var(--t) * -.018); } 100% { translate: calc(var(--t) * .02) 0; rotate: 2deg; } }
+.k-song { animation-name: song; } @keyframes song { from { translate: calc(var(--t) * var(--a, 1.5) / -100) 0; } to { translate: calc(var(--t) * var(--a, 1.5) / 100) calc(var(--t) * .012); } }
+.k-phi { --d: .75s; animation-name: phi; } @keyframes phi { from { rotate: -1.6deg; translate: 0 calc(var(--t) * .004); } to { rotate: 1.8deg; translate: 0 calc(var(--t) * -.016); } }
+.k-lua { --d: .7s; animation-name: lua; } @keyframes lua { 0% { scale: 1 .92; rotate: -4deg; } 45% { scale: .95 1.08; } 100% { scale: 1.05 1; rotate: 5deg; } }
+.k-nho { --d: 4.5s; animation-name: nho; } @keyframes nho { 0%, 15% { translate: 0 calc(var(--t) * .07); } 70%, 100% { translate: 0 0; } }
+.k-buoc { --d: 4.4s; animation-name: buoc; animation-direction: normal; } @keyframes buoc { 0%, 62%, 82%, 100% { translate: 0 0; rotate: 0deg; } 72% { translate: calc(var(--t) * .008) calc(var(--t) * -.035); rotate: -7deg; } 90% { translate: 0 calc(var(--t) * -.012); } }
+.k-nhay { --d: 4.8s; animation-name: nhay; animation-direction: normal; } @keyframes nhay { 0%, 45%, 100% { translate: 0 0; rotate: 0deg; } 60% { translate: calc(var(--t) * .025) calc(var(--t) * -.085); rotate: -14deg; } 75% { translate: calc(var(--t) * .05) calc(var(--t) * -.05); rotate: 22deg; } 88% { translate: calc(var(--t) * .03) calc(var(--t) * .01); rotate: 8deg; } }
+/* Chuyển động riêng của cánh, chân, gậy */
+m-lop .k2-vo { animation: vo 3.2s ease-in-out infinite paused; } @keyframes vo { 0%, 12%, 24%, 36%, 100% { scale: 1 1; rotate: 0deg; } 6%, 18%, 30% { scale: 1 .5; rotate: 16deg; } }
+.k-bay .k2-vo { animation-duration: 1.7s; }
+m-lop .k2-dap { animation-name: dap; animation-duration: .75s; } @keyframes dap { from { rotate: -10deg; } to { rotate: 10deg; } }
+m-lop .k2-dap2 { animation-name: dap; animation-duration: .75s; animation-direction: alternate-reverse; }
+m-lop .k2-lua { animation-name: bung; animation-duration: .5s; } @keyframes bung { from { rotate: -1.5deg; scale: 1; } to { rotate: 2deg; scale: 1.03 1.05; } }
+m-lop .k2-chat { animation-name: chat; animation-duration: 1.9s; } @keyframes chat { from { rotate: -3deg; } to { rotate: 6deg; } }
+
+/* Rê chuột vào sản phẩm: nghiêng theo tay, món bên trong đung đưa mạnh hơn */
+.nghieng { transition: transform .35s cubic-bezier(.2, .8, .3, 1), box-shadow .35s; will-change: transform; }
+.nghieng.ro { transition-duration: .08s, .35s; transform: perspective(900px) rotateX(calc(var(--ry) * -9deg)) rotateY(calc(var(--rx) * 11deg)) scale(1.025); box-shadow: calc(var(--rx) * -18px) calc(18px - var(--ry) * 12px) 44px #05020daa; }
+@media (hover: hover) {
+  a:hover .k-dung { --a: 8; --d: 1.5s; } a:hover .k-tho { --d: 1.4s; }
+  .stagger a:hover m-tranh { box-shadow: 0 12px 34px #d81f6b55; }
+  .tiles a img { transition: rotate .4s, scale .4s cubic-bezier(.3, 1.8, .5, 1); } .tiles a:hover img { scale: 1.18; rotate: -8deg; }
+}
+
+/* ===== Bầu trời đêm: cánh đào rơi, đèn lồng đung đưa ===== */
+.dem { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.dem i { position: absolute; top: -40px; left: var(--x); width: var(--c); height: var(--c); animation: roi var(--d) linear calc(var(--s) * -1) infinite; }
+.dem i::before { content: ""; display: block; width: 100%; height: 100%; background: linear-gradient(160deg, #ffd3dc, #ff6f9f); border-radius: 90% 8% 90% 30%; opacity: var(--o); animation: xoay calc(var(--d) / 3.5) ease-in-out infinite alternate; }
+@keyframes roi { to { translate: var(--gio) calc(100vh + 80px); } }
+@keyframes xoay { from { transform: translateX(-22px) rotate(-50deg) rotateY(10deg); } to { transform: translateX(22px) rotate(150deg) rotateY(70deg); } }
+.den { position: absolute; width: 170px; transform-origin: 50% 3%; animation: den 4.6s ease-in-out infinite alternate; opacity: .72; }
+.den-1 { left: max(-70px, calc(50vw - 830px)); top: 12vh; } .den-2 { right: max(-64px, calc(50vw - 850px)); top: 52vh; animation-duration: 5.4s; animation-delay: -2s; }
+@keyframes den { from { transform: rotate(-5deg); opacity: .6; } to { transform: rotate(5deg); opacity: .85; } }
+@media (max-width: 1180px) { .den { display: none; } }
+
+/* ===== Chữ ===== */
+main h1 { animation: len .9s cubic-bezier(.2, .9, .25, 1) backwards; }
+main h1.step span { animation: len-x .9s cubic-bezier(.2, .9, .25, 1) .22s backwards; }
+@keyframes len { from { opacity: 0; translate: 0 .5em; rotate: -1.5deg; } }
+@keyframes len-x { from { opacity: 0; translate: -1em 0; } }
+.hero h1 span { background: linear-gradient(100deg, #ffa3bd 35%, #fff6e6 48%, #ffd071 54%, #ffa3bd 67%) 120% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: len-x .9s cubic-bezier(.2, .9, .25, 1) .22s backwards, loe 7s ease-in-out 1.4s infinite; }
+@keyframes loe { 0%, 40% { background-position: 120% 0; } 85%, 100% { background-position: -40% 0; } }
+/* Tiêu đề mục: từng chữ nhảy lên khi cuộn tới */
+.chu { display: inline-block; }
+.cho .chu { opacity: 0; }
+.hien .chu { animation: chu .7s cubic-bezier(.25, 1.5, .5, 1) calc(var(--i) * 75ms) backwards; }
+@keyframes chu { from { opacity: 0; translate: 0 .7em; rotate: 9deg; } }
+/* Ô nội dung, sản phẩm trồi lên lần lượt */
+.cho:not(.co-chu) { opacity: 0; }
+.hien:not(.co-chu) { animation: troi-len .8s cubic-bezier(.2, .9, .25, 1) calc(var(--i, 0) * 90ms) backwards; }
+@keyframes troi-len { from { opacity: 0; translate: 0 46px; scale: .96; } }
+/* Câu chuyện: lời kể hiện dần từng chữ */
+.ke .chu { animation: ke .6s ease-out calc(var(--i) * 45ms) backwards; }
+@keyframes ke { from { opacity: 0; translate: 0 6px; } }
+
+/* Logo: vệt sáng chạy qua nét chữ */
+.logo { position: relative; }
+.logo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, #fff0 42%, #fff 50%, #fff0 58%) 130% 0 / 300% 100% no-repeat; -webkit-mask: url(/logo.svg) center / contain no-repeat content-box; mask: url(/logo.svg) center / contain no-repeat content-box; padding: inherit; animation: loe 6s ease-in-out 1s infinite; }
+
+/* Chi tiết nhỏ */
+.stamp svg { animation: goi 1.5s ease-in-out infinite alternate; } @keyframes goi { from { translate: 0 -4px; } to { translate: 0 5px; } }
+.tale-name > img, .empty img, .shop-head .is-emblem { animation: bong 4.5s ease-in-out infinite alternate; } @keyframes bong { from { rotate: -4deg; } to { rotate: 4deg; translate: 0 -8px; } }
+.count span:last-child b { animation: nhip .4s cubic-bezier(.3, 1.6, .5, 1); } @keyframes nhip { from { translate: 0 -.35em; opacity: .2; } }
+.cart-link.rung { animation: rung .6s; } @keyframes rung { 25% { rotate: -5deg; scale: 1.08; } 55% { rotate: 4deg; } }
+.bay-gio { position: fixed; z-index: 40; pointer-events: none; border-radius: 22px; object-fit: cover; }
+.tales-band::before { transform-origin: 100% 15%; animation: den-canh 7s ease-in-out infinite alternate; } @keyframes den-canh { from { rotate: -1deg; } to { rotate: 1.6deg; } }
+.wordmark { animation: bong 6s ease-in-out infinite alternate; animation-name: noi; } @keyframes noi { to { translate: 0 -7px; } }
+.nut-dong { display: block; padding: .4rem 0; font-size: .9rem; color: var(--cham-nhat); }
+
+/* Người xem tắt chuyển động, hoặc máy đặt giảm chuyển động */
+.tinh *, .tinh ::before, .tinh ::after { animation: none !important; transition-duration: .01ms !important; }
+.tinh .cho, .tinh .cho .chu { opacity: 1 !important; }
+.tinh .dem i { display: none; }
+.tinh .logo::after { display: none; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } .dem i, .logo::after { display: none; } }
+
+.hero-n { display: none; } @media (max-width: 700px) { .hero-w { display: none; } .hero-n { display: block; } }

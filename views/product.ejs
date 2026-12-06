@@ -1,0 +1,28 @@
+<%- include('partials/top') %>
+<% const st = state(p), x = tale(p.tale), pics = (p.images || '').split(',').filter(Boolean).map(i => '/media/' + i), real = pics.length; if (!real) pics.push(img(p)); %>
+<article class="wrap product" style="--bg:<%= x.bg %>;--ink:<%= x.ink %>">
+  <div class="gallery"><%- tranh(pics[0], { alt: L(p, 'name'), eager: true, attrs: 'data-main' }) %>
+    <% if (pics.length > 1) { %><div class="thumbs"><% pics.forEach((s, i) => { %><button type="button" data-thumb="<%= s %>" aria-label="<%= t('Ảnh', 'Photo') %> <%= i + 1 %>"><img src="<%= s %>" width="90" height="90" alt="" loading="lazy"></button><% }) %></div><% } %>
+    <% if (!real) { %><p class="hint"><%= t('Hình minh họa, ảnh thật sẽ được cập nhật.', 'Illustration. Product photos are coming.') %></p><% } %></div>
+  <div class="panel buy">
+    <a class="crumb" href="<%= u('/truyen/' + p.tale) %>"><%= x[lang] %></a>
+    <h1><%= L(p, 'name') %></h1>
+    <p class="price"><%= vnd(p.price) %><% if (p.twin) { %> <small><%= t('cho cả cặp', 'for the pair') %></small><% } %></p>
+    <p><%= L(p, 'desc') %></p>
+    <% if (st === 'preorder' || st === 'soon') { %><div class="note"><b><%= st === 'soon' ? t('Mở đặt trước lúc ', 'Pre-order opens ') + date(p.preorder_start) : t('Hàng đặt trước', 'Pre-order item') %></b>
+      <% if (st === 'preorder' && p.preorder_end) { %><p class="count" data-countdown="<%= p.preorder_end %>" data-units="<%= t('ngày,giờ,phút,giây', 'days,hours,min,sec') %>"><%= t('Đóng lúc', 'Closes') %> <%= date(p.preorder_end) %></p><% } %>
+      <% if (L(p, 'ships')) { %><p><%= L(p, 'ships') %>.</p><% } %></div><% } %>
+    <% if (U.buyable(p)) { %>
+    <form class="add" action="<%= u('/gio-hang/them') %>" method="post" data-add><input type="hidden" name="id" value="<%= p.id %>">
+      <label class="qty"><span><%= t('Số lượng', 'Quantity') %></span><input type="number" name="qty" value="1" min="1" max="<%= Math.min(MAX_QTY, p.stock) %>" inputmode="numeric"></label>
+      <button class="btn"><%= st === 'preorder' ? t('Đặt trước', 'Pre-order') : t('Thêm vào giỏ', 'Add to cart') %></button></form>
+    <p class="hint"><%= t('Trả tiền khi nhận hàng.', 'Pay on delivery.') %><% if (!p.preorder && p.stock <= 5) { %> <%= t(`Còn ${p.stock} món.`, `${p.stock} left.`) %><% } %></p>
+    <% } else if (st !== 'soon') { %><p class="note"><b><%= st === 'closed' ? t('Đợt đặt trước đã đóng.', 'This pre-order has closed.') : t('Món này đang hết hàng.', 'This item is sold out.') %></b> <a href="<%= u('/cua-hang') %>"><%= t('Xem món khác', 'See other pieces') %></a></p><% } %>
+    
+  </div>
+  <dl class="spec"><% if (p.size) { %><div class="panel"><dt><%= t('Kích thước', 'Size') %></dt><dd class="spec-big"><%= p.size %></dd></div><% } %><% if (L(p, 'material')) { %><div class="panel"><dt><%= t('Chất liệu', 'Material') %></dt><dd><%= L(p, 'material') %></dd></div><% } %>
+    <div class="panel"><dt><%= t('Đi kèm', 'Comes with') %></dt><dd><%= p.twin ? t('Thẻ câu chuyện có mã QR, thẻ NFC trong vải và mã bí mật để viết lời nhắn.', 'A story card with QR code, an NFC tag in the cloth and a secret code for writing your message.') : t('Thẻ câu chuyện có mã QR nguồn gốc.', 'A story card with an origin QR code.') %></dd></div></dl>
+  <a class="tale-link" href="<%= u('/truyen/' + x.slug) %>"><%- tranh(`/art/tale-${x.slug}.webp`) %><span class="inset"><b><%= x[lang] %></b><%= x['story_' + lang][2] %></span><%- include('partials/arrow') %></a>
+</article>
+<% if (more.length) { %><section class="wrap pad"><h2><%= t('Cùng truyện này', 'From the same tale') %></h2><ul class="cards"><% for (const m of more) { %><%- include('partials/card', { p: m }) %><% } %></ul></section><% } %>
+<%- include('partials/bottom') %>

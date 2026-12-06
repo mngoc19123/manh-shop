@@ -1,0 +1,6 @@
+<%- include('partials/top') %>
+<section class="wrap split-top" style="--bg:#c9e4f3"><div class="panel"><h1><%= t('Tra cứu đơn hàng', 'Track an order') %></h1><form method="post" action="<%= u('/don-hang') %>" class="form">
+<%- include('partials/field', { f: { name: 'code', label: t('Mã đơn', 'Order code'), hint: t('Bắt đầu bằng chữ M, ví dụ M261207ABCD.', 'Starts with M, e.g. M261207ABCD.'), attrs: 'autocapitalize="characters"' } }) %>
+<%- include('partials/field', { f: { name: 'phone', label: t('Số điện thoại đã đặt', 'Phone number used'), type: 'tel', ac: 'tel' } }) %>
+<button class="btn"><%= t('Xem đơn', 'View order') %></button></form></div><%- tranh('/art/tale-tich-chu.webp', { eager: true }) %></section>
+<%- include('partials/bottom') %>

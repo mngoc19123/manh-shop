@@ -1,0 +1,18 @@
+</main>
+<footer class="site-foot">
+  <%- tranh('/art/frieze.webp', { cls: 'frieze', alt: t('Tranh vải: Chùa Một Cột, Tháp Rùa và tháp chùa Thiên Mụ', 'Fabric picture of the One Pillar Pagoda, Turtle Tower and Thiên Mụ Pagoda') }) %>
+  <div class="foot-in">
+    <div class="foot-brand"><img class="wordmark" src="/logo.svg?v=<%= version %>" width="526" height="192" alt="Mảnh" loading="lazy"><p><%= t('Một mảnh của mình, theo bạn muôn nơi.', 'A little piece of me, wherever life takes you.') %></p></div>
+    <nav aria-label="<%= t('Cuối trang', 'Footer') %>">
+      <a href="<%= u('/cua-hang') %>"><%= t('Cửa hàng', 'Shop') %></a><a href="<%= u('/qua-doanh-nghiep') %>"><%= t('Quà doanh nghiệp', 'Corporate gifts') %></a><a href="<%= u('/ve-manh') %>"><%= t('Về Mảnh', 'About Mảnh') %></a><a href="<%= u('/don-hang') %>"><%= t('Tra cứu đơn hàng', 'Track an order') %></a><a href="<%= u('/chinh-sach') %>"><%= t('Giao hàng, đổi trả, bảo mật', 'Delivery, returns, privacy') %></a>
+    </nav>
+    <div class="foot-contact">
+      <% if (S.email) { %><a href="mailto:<%= S.email %>"><%= S.email %></a><% } %><% if (S.phone) { %><a href="tel:<%= S.phone %>"><%= S.phone %></a><% } %><% if (S.address) { %><span><%= S.address %></span><% } %>
+      <% for (const [k, n] of [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['shopee', 'Shopee'], ['tiktokshop', 'TikTok Shop']]) if (S[k]) { %><a href="<%= S[k] %>" rel="noopener" target="_blank"><%= n %></a><% } %>
+      <% if (S.business) { %><small><%= S.business %></small><% } %>
+      <button type="button" class="link nut-dong" hidden data-dong data-tat="<%= t('Tắt chuyển động', 'Turn off motion') %>" data-bat="<%= t('Bật chuyển động', 'Turn on motion') %>"></button>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast data-view="<%= t('Xem giỏ hàng', 'View cart') %>" data-href="<%= u('/gio-hang') %>"></div>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title ? title + ' | Mảnh' : t('Mảnh | Quà từ vải vụn, kể chuyện cổ tích Việt', 'Mảnh | Gifts from fabric offcuts, Vietnamese folk tales') %></title>
+<% if (desc) { %><meta name="description" content="<%= desc.slice(0, 180) %>"><% } %>
+<% if (noindex) { %><meta name="robots" content="noindex"><% } else { %>
+<link rel="canonical" href="<%= base + u(here.split('?')[0]) %>">
+<link rel="alternate" hreflang="vi" href="<%= base + here.split('?')[0] %>">
+<link rel="alternate" hreflang="en" href="<%= base %>/en<%= here === '/' ? '' : here.split('?')[0] %>">
+<meta property="og:title" content="<%= title || 'Mảnh' %>"><meta property="og:description" content="<%= desc.slice(0, 180) %>"><meta property="og:image" content="<%= base + image %>"><meta property="og:type" content="website">
+<% } %>
+<meta name="theme-color" content="#0c0819">
+<link rel="icon" href="/favicon.svg?v=<%= version %>" type="image/svg+xml">
+<link rel="preload" href="/fonts/phudu-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=<%= version %>">
+<link rel="stylesheet" href="/css/nen-dem.css?v=<%= version %>">
+<link rel="stylesheet" href="/css/dong.css?v=<%= version %>">
+<script src="/js/site.js?v=<%= version %>" defer></script>
+<script src="/js/dong.js?v=<%= version %>" defer></script>
+</head>
+<body class="<%= bodyClass %>">
+<a class="skip" href="#noi-dung"><%= t('Tới nội dung chính', 'Skip to content') %></a>
+<% const NAV = [['/cua-hang', t('Cửa hàng', 'Shop')], ['/truyen', t('Sáu truyện', 'Six tales')], ['/qua-doanh-nghiep', t('Quà doanh nghiệp', 'Corporate gifts')], ['/workshop', 'Workshop'], ['/nguon-goc', t('Nguồn gốc', 'Origin')]]; %>
+<header class="site-head">
+  <a class="logo" href="<%= u('/') %>" aria-label="<%= t('Mảnh, trang chủ', 'Mảnh, home') %>"><img src="/logo.svg?v=<%= version %>" width="148" height="54" alt=""></a>
+  <nav class="nav-wide" aria-label="<%= t('Chính', 'Main') %>"><% for (const [h, n] of NAV) { %><a href="<%= u(h) %>"<% if (here.startsWith(h)) { %> aria-current="page"<% } %>><%= n %></a><% } %></nav>
+  <div class="head-tools">
+    <a class="lang" href="<%= alt %>" lang="<%= lang === 'vi' ? 'en' : 'vi' %>"><%= lang === 'vi' ? 'English' : 'Tiếng Việt' %></a>
+    <a class="cart-link" href="<%= u('/gio-hang') %>"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cart-word"><%= t('Giỏ', 'Cart') %></span> <b data-cart-count><%= cartCount %></b></a>
+    <details class="menu"><summary><%= t('Menu', 'Menu') %></summary><nav aria-label="<%= t('Trên điện thoại', 'Mobile') %>"><% for (const [h, n] of NAV) { %><a href="<%= u(h) %>"><%= n %></a><% } %><a href="<%= u('/ve-manh') %>"><%= t('Về Mảnh', 'About') %></a><a href="<%= u('/don-hang') %>"><%= t('Tra cứu đơn', 'Track an order') %></a><a href="<%= alt %>"><%= lang === 'vi' ? 'English' : 'Tiếng Việt' %></a></nav></details>
+  </div>
+</header>
+<main id="noi-dung">

@@ -1,0 +1,8 @@
+<% const st = state(p), x = tale(p.tale); %>
+<li class="card<%= p.twin ? ' card-twin' : '' %>" style="--bg:<%= x ? x.bg : '#ffd9d2' %>">
+  <a href="<%= u('/san-pham/' + p.slug) %>">
+    <% const tag = { preorder: t('Đặt trước', 'Pre-order'), soon: t('Sắp mở đặt trước', 'Pre-order opens soon'), closed: t('Đã đóng đặt trước', 'Pre-order closed'), soldout: t('Hết hàng', 'Sold out') }[st] || (p.twin ? 'Twin set' : ''); %>
+    <span class="card-pic"><%- tranh(img(p)) %><% if (tag) { %><span class="label label-<%= st %>"><%= tag %></span><% } %><b class="tag-price"><%= vnd(p.price) %></b></span>
+    <span class="card-text"><span class="card-name"><%= L(p, 'name') %></span><span class="card-meta"><%= x ? x[lang] : '' %></span><% if (p.twin) { %><span class="card-desc"><%= L(p, 'desc') %></span><% } %></span>
+  </a>
+</li>

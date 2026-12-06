@@ -1,0 +1,9 @@
+<% const o = { type: 'text', opt: false, hint: '', ac: '', attrs: '', ...f }, err = errors[o.name], val = old[o.name] ?? o.value ?? ''; %>
+<div class="field<%= err ? ' bad' : '' %>">
+  <label for="f-<%= o.name %>"><%= o.label %><% if (o.opt) { %> <small><%= t('không bắt buộc', 'optional') %></small><% } %></label>
+  <% const aria = `${err || o.hint ? `aria-describedby="h-${o.name}"` : ''} ${err ? 'aria-invalid="true"' : ''} ${o.opt ? '' : 'required'} ${o.ac ? `autocomplete="${o.ac}"` : ''} ${o.attrs}`; %>
+  <% if (o.type === 'area') { %><textarea id="f-<%= o.name %>" name="<%= o.name %>" rows="4" maxlength="2000" <%- aria %>><%= val %></textarea>
+  <% } else if (o.type === 'select') { %><select id="f-<%= o.name %>" name="<%= o.name %>" <%- aria %>><% for (const [v, n] of o.opts) { %><option value="<%= v %>"<%= String(v) === String(val) ? ' selected' : '' %>><%= n %></option><% } %></select>
+  <% } else { %><input id="f-<%= o.name %>" name="<%= o.name %>" type="<%= o.type %>" value="<%= val %>" <%- aria %>><% } %>
+  <% if (err || o.hint) { %><p class="<%= err ? 'err' : 'hint' %>" id="h-<%= o.name %>"><%= err || o.hint %></p><% } %>
+</div>

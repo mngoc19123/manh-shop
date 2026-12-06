@@ -1,0 +1,2 @@
+<form class="inline" id="mo" method="post" action="<%= u('/k/' + k.code + '/mo') %>"><label for="pin"><%= t('Mã bí mật', 'Secret code') %></label><input id="pin" name="pin" required maxlength="12" autocapitalize="characters" autocomplete="off"<%- errors.pin ? ' aria-invalid="true" aria-describedby="pin-err"' : '' %>><button class="btn"><%= k.claimed_at ? t('Sửa', 'Edit') : t('Viết lời nhắn', 'Write a message') %></button></form>
+<% if (errors.pin) { %><p class="err" id="pin-err" role="alert"><%= errors.pin %></p><% } %>

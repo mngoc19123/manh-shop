@@ -1,0 +1,4 @@
+<%- include('partials/top') %>
+<section class="wrap pad tale-wall"><div class="wall-text"><h1 class="step"><%= t('Sáu truyện,', 'Six tales,') %> <span><%= t('sáu bộ vải', 'six sets of cloth') %></span></h1><p class="lead"><%= t('Truyện cổ là của chung. Phần của chúng mình là vẽ lại, chọn vải và gửi vào một món dùng được.', 'Folk tales belong to everyone. Our part is to redraw them, choose the cloth and put them into something you can use.') %></p></div>
+<% for (const x of TALES) { %><a class="wall-item" href="<%= u('/truyen/' + x.slug) %>"><span class="wall-pic"><%- tranh(`/art/tale-${x.slug}.webp`) %><%- include('partials/arrow') %></span><span class="wall-cap"><b><%= x[lang] %></b><%= L(x, 'line') %></span></a><% } %></section>
+<%- include('partials/bottom') %>

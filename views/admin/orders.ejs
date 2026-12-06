@@ -1,0 +1,2 @@
+<%- include('top') %><div class="bar"><h1>Đơn hàng</h1><a class="btn btn-2" href="/quan-tri/don-hang.csv">Tải file Excel (CSV)</a></div>
+<nav class="filters"><a href="/quan-tri/don-hang"<%- st ? '' : ' aria-current="true"' %>>Tất cả</a><% for (const [k, v] of Object.entries(ORDER_STATUS)) { %><a href="?tt=<%= k %>"<%- st === k ? ' aria-current="true"' : '' %>><%= v[0] %></a><% } %></nav><%- include('order-table', { list }) %><%- include('bottom') %>

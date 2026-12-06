@@ -1,0 +1,38 @@
+# Mảnh
+
+Website bán hàng của Mảnh: phụ kiện và quà tặng từ vải vụn, kể chuyện cổ tích Việt. Node.js, Express, EJS, MySQL.
+
+## Chạy thử trên máy
+
+Cần Node.js 22.13 trở lên.
+
+```
+npm install
+npm run dev
+```
+
+Mở http://localhost:3000. Trang quản trị ở `/quan-tri`, mật khẩu chạy thử là `manh-demo`. Bản chạy thử lưu dữ liệu trong `data/manh.db`; xóa file này để làm lại từ đầu.
+
+`npm test` chạy bộ kiểm thử.
+
+## Đưa lên mạng
+
+Xem [HUONG-DAN-DEPLOY.md](HUONG-DAN-DEPLOY.md).
+
+## Sửa ở đâu
+
+| Muốn đổi | Chỗ sửa |
+| --- | --- |
+| Sản phẩm, ảnh, giá, tồn kho, workshop, liên hệ, phí giao | Trang quản trị |
+| Nền đêm, màu chữ và ô của trang khách | Đầu file `public/css/nen-dem.css` |
+| Tranh nền (hoa đào, đèn lồng, quầng sáng) | `art/night.js` và cuối `art/build.js`, rồi chạy `node art/build.js nen-dem` |
+| Màu nút, phông chữ, màu trang quản trị | Đầu file `public/css/site.css` |
+| Logo chữ "Mảnh" và biểu tượng trên tab | `art/logo.js`, rồi chạy `node art/logo.js`; hoặc thay thẳng `public/logo.svg`, `public/favicon.svg` |
+| Nội dung sáu truyện | `src/tales.js` |
+| Mức giá hộp quà doanh nghiệp | `PACKS` trong `src/util.js` |
+| Chính sách, giới thiệu | `views/policy.ejs`, `views/about.ejs` |
+| Độ bo góc của các ô | `--r`, `--r2` ở đầu `public/css/site.css` |
+| Tranh vải chắp | `art/`, sau đó chạy `npm run art` |
+| Chuyển động (tốc độ, biên độ) | `public/css/dong.css`, `public/js/dong.js`; phần nào trong tranh động thì ở các lệnh `mv(...)` trong `art/build.js` |
+
+Phông Phudu và Be Vietnam Pro dùng giấy phép OFL, kèm trong `public/fonts`.

@@ -1,0 +1,28 @@
+<%- include('partials/top') %>
+<% const F = f => include('partials/field', { f }); %>
+<section class="wrap split-top" style="--bg:#ffd9d2"><div class="panel"><h1 class="step"><%= t('Quà có', 'Gifts with') %> <span><%= t('chuyện để kể', 'a story to tell') %></span></h1><p class="lead"><%= t('Hộp quà gồm bìa sổ tay, thẻ treo cùng dải vải và thẻ câu chuyện. Nhận từ 50 set.', 'A gift box with a notebook cover, a matching tag from the same strip and a story card. From 50 sets.') %></p><a class="btn" href="#bao-gia"><%= t('Nhận báo giá', 'Get a quote') %></a></div><%- tranh('/art/sp-qua-doanh-nghiep.webp', { alt: t('Minh họa hộp quà: bìa sổ, thẻ treo và thẻ câu chuyện', 'Illustration of the gift box: notebook cover, tag and story card'), eager: true }) %></section>
+<section class="wrap pad facts-row"><h2><%= t('Cách làm việc', 'How it works') %></h2><dl>
+<div class="panel"><dt><%= t('Duyệt mẫu trước', 'You approve a sample') %></dt><dd><%= t('Bạn cầm mẫu thật, chốt vải và logo rồi chúng mình mới may hàng loạt.', 'You hold a real sample and sign off fabric and logo before we sew the batch.') %></dd></div>
+<div class="panel"><dt><%= t('Cọc 50%', '50% deposit') %></dt><dd><%= t('Dùng để mua canvas và trả công người may. Phần còn lại thanh toán trong 15 ngày sau khi nhận hàng.', 'It pays for canvas and the makers’ work. The balance is due within 15 days of delivery.') %></dd></div>
+<div class="panel"><dt><%= t('Kiểm từng món', 'Every piece checked') %></dt><dd><%= t('Đơn doanh nghiệp được kiểm 100% trước khi đóng hộp.', 'Corporate orders are inspected 100% before packing.') %></dd></div>
+<div class="panel"><dt><%= t('Chỉ nhận khi làm kịp', 'We say no when we must') %></dt><dd><%= t('Mảnh chỉ nhận tới 70% công suất mỗi tuần. Nếu lịch quá gấp, chúng mình sẽ nói thẳng và đề xuất giao nhiều đợt.', 'We book only 70% of weekly capacity. If your date is too tight we tell you, and suggest phased delivery.') %></dd></div></dl></section>
+<section class="tint" id="bao-gia"><div class="wrap pad">
+<% if (sent) { %><div class="narrow"><h2><%= t('Đã nhận yêu cầu ', 'We have your request ') %><%= sent.code %></h2><p class="lead"><%= t(`Mảnh sẽ liên hệ ${sent.contact} qua ${sent.email} trong 2 ngày làm việc.`, `We will write to ${sent.contact} at ${sent.email} within 2 working days.`) %></p><p><%= sent.qty %> set, <%= t('ước tính', 'estimated at') %> <b><%= vnd(sent.estimate) %></b>. <%= t('Giá chính thức nằm trong báo giá.', 'The final price will be in your quote.') %></p></div>
+<% } else { %><h2><%= t('Tính giá và gửi yêu cầu', 'Estimate and request a quote') %></h2>
+<form method="post" action="<%= u('/qua-doanh-nghiep') %>#bao-gia" class="form" data-estimate data-once>
+<% const R = [[t('Bìa sổ và thẻ cùng dải vải', 'Notebook cover and matching tag'), 1, 1, 1], [t('Thẻ câu chuyện', 'Story card'), 1, 1, 1], [t('Chọn truyện và màu vải', 'Choose the tale and colours'), 0, 1, 1], [t('In tên đơn vị lên thẻ', 'Your name on the card'), 0, 1, 1], [t('Thêu hoặc may logo', 'Stitched logo'), 0, 0, 1], [t('Thẻ câu chuyện viết riêng', 'Story card written for you'), 0, 0, 1]], K = Object.entries(PACKS); %>
+<table class="compare"><caption class="sr"><%= t('So sánh ba mức hộp quà', 'Compare the three gift box levels') %></caption><thead><tr><th scope="col"><%= t('Mức hộp quà', 'Gift box level') %></th><% for (const [k, p] of K) { %><th scope="col"><label><input type="radio" name="pack" value="<%= k %>" data-price="<%= p.price %>"<%= (old.pack || 'chuan') === k ? ' checked' : '' %>><b><%= p[lang] %></b><span><%= vnd(p.price) %><small>/set</small></span></label></th><% } %></tr></thead>
+<tbody><% for (const [n, ...v] of R) { %><tr><th scope="row"><%= n %></th><% for (const y of v) { %><td><% if (y) { %><i></i><span class="sr"><%= t('Có', 'Yes') %></span><% } else { %><span class="sr"><%= t('Không', 'No') %></span><% } %></td><% } %></tr><% } %></tbody></table>
+<div class="two"><div class="panel">
+<% if (Object.keys(errors).length) { %><p class="err-box" role="alert" tabindex="-1" data-focus><%= t('Còn vài ô cần sửa, xem dòng chữ đỏ bên dưới.', 'A few fields need fixing. See the red notes below.') %></p><% } %>
+<%- F({ name: 'qty', label: t('Số lượng set', 'Number of sets'), type: 'number', value: 100, attrs: `min="${MOQ}" max="5000" inputmode="numeric"` }) %>
+<%- F({ name: 'kind', label: t('Dịp tặng', 'Occasion'), type: 'select', opts: Object.entries(KINDS).map(([k, v]) => [k, v[lang === 'en' ? 1 : 0]]) }) %>
+<%- F({ name: 'needed_by', label: t('Cần nhận trước ngày', 'Needed by'), type: 'date', opt: true }) %>
+<%- F({ name: 'company', label: t('Công ty, câu lạc bộ, tổ chức', 'Company, club or organisation'), ac: 'organization' }) %>
+<%- F({ name: 'contact', label: t('Người liên hệ', 'Contact name'), ac: 'name' }) %>
+<%- F({ name: 'email', label: 'Email', type: 'email', ac: 'email' }) %>
+<%- F({ name: 'phone', label: t('Số điện thoại', 'Phone number'), type: 'tel', ac: 'tel' }) %>
+<%- F({ name: 'message', label: t('Yêu cầu thêm', 'Anything else'), type: 'area', opt: true }) %>
+<button class="btn"><%= t('Gửi yêu cầu báo giá', 'Request a quote') %></button></div>
+<aside class="sum sticky" aria-live="polite"><dl><dt class="big"><%= t('Ước tính', 'Estimate') %></dt><dd class="big" data-total><%= vnd(22000000) %></dd><dt><%= t('Cọc 50%', '50% deposit') %></dt><dd data-deposit><%= vnd(11000000) %></dd></dl><p class="hint"><%= t('Chưa gồm phí giao và thuế nếu có. Giá chính thức nằm trong báo giá.', 'Delivery and any tax not included. The final price will be in your quote.') %></p></aside></div></form><% } %></div></section>
+<%- include('partials/bottom') %>

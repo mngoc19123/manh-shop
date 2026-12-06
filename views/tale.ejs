@@ -1,0 +1,11 @@
+<%- include('partials/top') %>
+<article class="wrap tale" style="--bg:<%= x.bg %>;--ink:<%= x.ink %>">
+  <div class="tale-top"><%- tranh(`/art/tale-${x.slug}.webp`, { cls: 'tale-pic', alt: t('Tranh vải chắp truyện ', 'Patchwork picture of ') + x[lang], eager: true }) %>
+    <div class="panel tale-name"><img src="/art/emblem-<%= x.slug %>.webp" width="360" height="360" alt=""><h1><%= x[lang] %></h1><p class="lead"><%= L(x, 'line') %></p><a class="btn" href="#mon"><%= t('Xem món của truyện này', 'See the pieces') %></a></div></div>
+  <div class="tale-story"><% for (const s of x['story_' + lang]) { %><p class="panel"><%= s %></p><% } %></div>
+  <p class="hint"><%= t('Mảnh kể lại theo truyện dân gian Việt Nam.', 'Retold by Mảnh from Vietnamese folklore.') %></p>
+</article>
+<section class="wrap pad" id="mon"><h2><%= t('Từ truyện này', 'Made from this tale') %></h2>
+<% if (list.length) { %><ul class="cards"><% for (const p of list) { %><%- include('partials/card', { p }) %><% } %></ul><% } else { %><p><%= t('Bộ này đang được may, quay lại sau nhé.', 'This collection is still being sewn. Check back soon.') %></p><% } %></section>
+<div class="wrap"><a class="panel next-tale" style="--bg:<%= nextTale.bg %>;--ink:<%= nextTale.ink %>" href="<%= u('/truyen/' + nextTale.slug) %>"><span><%= t('Truyện tiếp theo', 'Next tale') %><b><%= nextTale[lang] %></b></span><%- tranh(`/art/tale-${nextTale.slug}.webp`) %><%- include('partials/arrow') %></a></div>
+<%- include('partials/bottom') %>

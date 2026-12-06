@@ -1,0 +1,1 @@
+<dl><dt><%= t('Tiền hàng', 'Subtotal') %></dt><dd><%= vnd(sum.subtotal) %></dd><dt><%= t('Giao hàng', 'Delivery') %></dt><dd><%= sum.shipping ? vnd(sum.shipping) : t('Miễn phí', 'Free') %></dd><dt class="big"><%= t('Tổng', 'Total') %></dt><dd class="big"><%= vnd(sum.total) %></dd></dl>

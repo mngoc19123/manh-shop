@@ -1,0 +1,19 @@
+<%- include('partials/top') %>
+<% const F = f => include('partials/field', { f }), pre = lines.some(l => l.p.preorder); %>
+<section class="wrap pad-s"><h1><%= t('Đặt hàng', 'Checkout') %></h1>
+<% if (S.shop_open !== '1') { %><div class="note"><b><%= t('Mảnh chưa mở nhận đơn.', 'Mảnh is not taking orders yet.') %></b> <%= t('Giỏ hàng của bạn vẫn được giữ 30 ngày trên máy này.', 'Your cart stays on this device for 30 days.') %></div><% } else { %>
+<div class="two"><form method="post" action="<%= u('/dat-hang') %>" class="panel form" data-once>
+  <% if (Object.keys(errors).length) { %><p class="err-box" role="alert" tabindex="-1" data-focus><%= t('Còn vài ô cần sửa, xem dòng chữ đỏ bên dưới.', 'A few fields need fixing. See the red notes below.') %></p><% } %>
+  <h2><%= t('Người nhận', 'Recipient') %></h2>
+  <%- F({ name: 'name', label: t('Họ và tên', 'Full name'), ac: 'name' }) %>
+  <%- F({ name: 'phone', label: t('Số điện thoại', 'Phone number'), type: 'tel', ac: 'tel', hint: t('Mảnh gọi số này để xác nhận đơn.', 'We call this number to confirm your order.') }) %>
+  <%- F({ name: 'email', label: 'Email', type: 'email', ac: 'email', opt: true }) %>
+  <h2><%= t('Địa chỉ giao', 'Delivery address') %></h2>
+  <%- F({ name: 'province', label: t('Tỉnh, thành phố', 'Province or city'), ac: 'address-level1' }) %>
+  <%- F({ name: 'address', label: t('Số nhà, đường, phường hoặc xã', 'House number, street, ward'), ac: 'street-address' }) %>
+  <%- F({ name: 'note', label: t('Ghi chú', 'Note'), type: 'area', opt: true }) %>
+  <button class="btn"><%= t('Đặt hàng, trả khi nhận', 'Place order, pay on delivery') %></button>
+  <p class="hint"><%- t(`Khi đặt hàng, bạn đồng ý với <a href="${u('/chinh-sach')}">chính sách giao hàng, đổi trả và bảo mật</a>.`, `By ordering you agree to our <a href="${u('/chinh-sach')}">delivery, returns and privacy policy</a>.`) %></p></form>
+<aside class="sum"><ul class="mini"><% for (const { p, qty } of lines) { %><li><img src="<%= img(p) %>" width="56" height="56" alt=""><span><%= L(p, 'name') %> × <%= qty %></span><b><%= vnd(p.price * qty) %></b></li><% } %></ul><%- include('partials/sum') %>
+<% if (pre) { %><p class="note"><%= t('Giỏ có hàng đặt trước nên cả đơn sẽ giao cùng lúc, sau khi món đặt trước may xong.', 'Your cart has a pre-order item, so everything ships together once it has been sewn.') %></p><% } %></aside></div><% } %></section>
+<%- include('partials/bottom') %>

@@ -1,0 +1,12 @@
+<%- include('partials/top') %>
+<section class="wrap pad-s"><h1><%= t('Giỏ hàng', 'Cart') %></h1>
+<% if (!lines.length) { %><div class="empty"><img src="/art/emblem-tich-chu.webp" width="180" height="180" alt=""><p><%= t('Giỏ còn trống.', 'Your cart is empty.') %></p><a class="btn" href="<%= u('/cua-hang') %>"><%= t('Xem sản phẩm', 'Browse the shop') %></a></div>
+<% } else { const bad = lines.some(l => !l.ok); %>
+<div class="two"><ul class="panel lines"><% for (const { p, qty, ok } of lines) { %><li class="<%= ok ? '' : 'bad' %>">
+  <img src="<%= img(p) %>" width="110" height="110" alt=""><div><a href="<%= u('/san-pham/' + p.slug) %>"><b><%= L(p, 'name') %></b></a><span><%= vnd(p.price) %><%= p.preorder ? ' · ' + t('đặt trước', 'pre-order') : '' %></span>
+  <% if (!ok) { %><p class="err"><%= U.buyable(p) ? t(`Chỉ còn ${p.stock} món. Giảm số lượng để đặt tiếp.`, `Only ${p.stock} left. Lower the quantity to continue.`) : t('Món này không còn đặt được. Xóa khỏi giỏ để đặt tiếp.', 'This item can no longer be ordered. Remove it to continue.') %></p><% } %></div>
+  <form action="<%= u('/gio-hang/sua') %>" method="post" data-autosubmit><input type="hidden" name="id" value="<%= p.id %>"><label class="qty"><span class="sr"><%= t('Số lượng', 'Quantity') %> <%= L(p, 'name') %></span><select name="qty"><% for (let i = 1; i <= Math.max(qty, Math.min(MAX_QTY, p.stock)); i++) { %><option<%= i === qty ? ' selected' : '' %>><%= i %></option><% } %></select></label><noscript><button class="btn btn-s"><%= t('Cập nhật', 'Update') %></button></noscript></form>
+  <form action="<%= u('/gio-hang/sua') %>" method="post"><input type="hidden" name="id" value="<%= p.id %>"><input type="hidden" name="qty" value="0"><button class="link" aria-label="<%= t('Xóa ', 'Remove ') + L(p, 'name') %>"><%= t('Xóa', 'Remove') %></button></form></li><% } %></ul>
+<aside class="sum"><%- include('partials/sum') %><% if (bad) { %><p class="err"><%= t('Sửa món được đánh dấu trước khi đặt hàng.', 'Fix the marked item before checking out.') %></p><% } else { %><a class="btn wide" href="<%= u('/dat-hang') %>"><%= t('Đặt hàng', 'Check out') %></a><% } %><p class="hint"><%= t('Trả tiền khi nhận hàng.', 'Pay on delivery.') %></p></aside></div>
+<% } %></section>
+<%- include('partials/bottom') %>
