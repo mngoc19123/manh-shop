@@ -17,7 +17,9 @@ Mở http://localhost:3000. Trang quản trị ở `/quan-tri`, mật khẩu ch�
 
 ## Đưa lên mạng
 
-Xem [HUONG-DAN-DEPLOY.md](HUONG-DAN-DEPLOY.md).
+**Bản giới thiệu (GitHub Pages):** https://mngoc19123.github.io/manh-shop/. Chỉ để xem, không nhận đơn. `index.html` và `web/` do máy tạo, đừng sửa tay. Sau khi sửa giao diện hoặc sản phẩm trên máy, chạy `npm run pages` rồi commit và push.
+
+**Bản bán hàng thật (Hostinger):** xem [HUONG-DAN-DEPLOY.md](HUONG-DAN-DEPLOY.md).
 
 ## Sửa ở đâu
 

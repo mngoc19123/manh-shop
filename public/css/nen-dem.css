@@ -14,8 +14,8 @@
   --mep: inset 0 0 0 1px #ffe3ee38;                                   /* viền mảnh của ô */
 }
 body { background: var(--dem); color: var(--kem); }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(/art/nen-dem.webp) center / cover; }
-@media (max-aspect-ratio: 1) { body::before { background-image: url(/art/nen-dem-m.webp); } }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(../art/nen-dem.webp) center / cover; }
+@media (max-aspect-ratio: 1) { body::before { background-image: url(../art/nen-dem-m.webp); } }
 :focus-visible, .btn:focus-visible, .stamp:focus-visible { outline-color: var(--kem); }
 :focus-visible { box-shadow: 0 0 0 3px var(--son); }
 .tint { background: #ffffff0a; }
@@ -35,7 +35,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .cards-mix .card-twin .card-pic :is(img, m-tranh), .trio-item:not(.trio-wide) > :is(img, m-tranh) { -webkit-mask: none; mask: none; }
 .cards-mix .card-twin .card-text, .trio-text { padding-left: 1.2rem; }
 .inset { background: #150d26d9; }
-.panel.proof, .panel.trio-big { background: url(/art/patchwork.webp) center / cover; }
+.panel.proof, .panel.trio-big { background: url(../art/patchwork.webp) center / cover; }
 .story-card { background: #150d26f2; outline-color: var(--hong); }
 .menu nav, .skip { background: #1c1230; box-shadow: var(--mep), 0 14px 40px #000a; }
 .order .steps { box-shadow: var(--mep); }
@@ -76,7 +76,7 @@ blockquote { background: #4b1736d9; }
 
 /* Tranh lớn và dải hoa đào */
 .hero-pic, .about > img, .split-top > :is(img, m-tranh), .tale-pic { box-shadow: 0 0 0 1px #ffe3ee45, 0 20px 90px #d81f6b4d; }
-.tales-band::before { inset: 0 0 auto auto; width: min(760px, 72vw); aspect-ratio: 1100 / 760; background: url(/art/canh-dao.webp) right top / contain no-repeat; opacity: .5; }
+.tales-band::before { inset: 0 0 auto auto; width: min(760px, 72vw); aspect-ratio: 1100 / 760; background: url(../art/canh-dao.webp) right top / contain no-repeat; opacity: .5; }
 .drop { background: linear-gradient(120deg, #a11c2c, #64123f 60%, #2c1048); box-shadow: var(--mep), 0 20px 90px #d81f6b4d; }
 
 /* Form */

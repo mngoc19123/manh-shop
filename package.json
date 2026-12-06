@@ -12,6 +12,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js --dev",
     "test": "node --test",
+    "pages": "node xuat-tinh.js",
     "art": "node art/build.js && node art/logo.js"
   },
   "dependencies": {

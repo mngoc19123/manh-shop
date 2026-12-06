@@ -1,5 +1,6 @@
 // Chuyển động của trang khách. Không có file này thì trang vẫn hiện đủ, chỉ đứng yên.
 (() => {
+  const here = document.currentScript.src;
   const root = document.documentElement, all = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), still = () => calm.matches || root.classList.contains('tinh');
   const store = { get: () => { try { return localStorage.getItem('tinh'); } catch { return null; } }, set: v => { try { localStorage.setItem('tinh', v); } catch { } } };
@@ -88,7 +89,7 @@
   }
   if (innerWidth > 1180) {
     const sky = document.querySelector('.dem') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'dem' }));
-    for (const n of [1, 2]) sky.append(Object.assign(new Image(), { src: '/art/den-long.webp', alt: '', className: 'den den-' + n }));
+    for (const n of [1, 2]) sky.append(Object.assign(new Image(), { src: new URL('../art/den-long.webp', here), alt: '', className: 'den den-' + n }));
   }
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {

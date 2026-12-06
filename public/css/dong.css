@@ -76,7 +76,7 @@ main h1.step span { animation: len-x .9s cubic-bezier(.2, .9, .25, 1) .22s backw
 
 /* Logo: vệt sáng chạy qua nét chữ */
 .logo { position: relative; }
-.logo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, #fff0 42%, #fff 50%, #fff0 58%) 130% 0 / 300% 100% no-repeat; -webkit-mask: url(/logo.svg) center / contain no-repeat content-box; mask: url(/logo.svg) center / contain no-repeat content-box; padding: inherit; animation: loe 6s ease-in-out 1s infinite; }
+.logo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, #fff0 42%, #fff 50%, #fff0 58%) 130% 0 / 300% 100% no-repeat; -webkit-mask: url(../logo.svg) center / contain no-repeat content-box; mask: url(../logo.svg) center / contain no-repeat content-box; padding: inherit; animation: loe 6s ease-in-out 1s infinite; }
 
 /* Chi tiết nhỏ */
 .stamp svg { animation: goi 1.5s ease-in-out infinite alternate; } @keyframes goi { from { translate: 0 -4px; } to { translate: 0 5px; } }
