@@ -63,6 +63,12 @@
   };
 
   if (!still()) {
+    // Tiêu đề trang. Dòng tô màu chuyển sắc của trang chủ giữ nguyên khối, vì tách chữ sẽ mất màu
+    const h1 = document.querySelector('main h1');
+    if (h1) {
+      words(h1.closest('.hero') ? h1.firstChild : h1); h1.classList.add('song-chu');
+    }
+
     // Phần nằm dưới màn hình thì chờ, cuộn tới mới hiện
     const show = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { show.unobserve(e.target); e.target.classList.replace('cho', 'hien'); } }, { rootMargin: '0px 0px -7% 0px' });
     const below = el => el.getBoundingClientRect().top > innerHeight * .95;

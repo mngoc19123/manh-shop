@@ -13,13 +13,13 @@ m-tranh m-lop img, m-tranh m-lop canvas { position: absolute !important; inset: 
 .live m-lop, .live m-lop img { animation-play-state: running !important; }
 .hero-pic m-tranh, .frieze { --py: 1; } .tale-link m-tranh { --py: .2; }
 
-.k-troi { animation-name: troi; } @keyframes troi { from { translate: calc(var(--t) * var(--a, 2) / -100) 0; } to { translate: calc(var(--t) * var(--a, 2) / 100) 0; } }
-.k-lac { animation-name: lac; } @keyframes lac { from { rotate: calc(var(--a, 1) * -1deg); } to { rotate: calc(var(--a, 1) * 1deg); } }
-.k-dung { --a: 3; --d: 3.4s; animation-name: lac; }
+.k-troi { animation-name: troi; } @keyframes troi { from { translate: calc(var(--t) * var(--a, 2) / -45) 0; } to { translate: calc(var(--t) * var(--a, 2) / 45) 0; } }
+.k-lac { animation-name: lac; } @keyframes lac { from { rotate: calc(var(--a, 1) * -1.7deg); } to { rotate: calc(var(--a, 1) * 1.7deg); } }
+.k-dung { --a: 3.4; --d: 2.8s; animation-name: lac; }
 .k-la { --a: 8; --d: 2.8s; animation-name: lac; }
 .k-nhun { animation-name: nhun; } @keyframes nhun { to { translate: 0 calc(var(--t) * var(--a, .5) / -100); } }
-.k-tho { --d: 4s; animation-name: tho; } @keyframes tho { from { rotate: -1.1deg; } to { rotate: 1.1deg; translate: 0 calc(var(--t) * -.013); } }
-.k-bay { animation-name: bay; } @keyframes bay { 0% { translate: calc(var(--t) * -.02) calc(var(--t) * .008); rotate: -2deg; } 50% { translate: 0 calc(var(--t) * -.018); } 100% { translate: calc(var(--t) * .02) 0; rotate: 2deg; } }
+.k-tho { --d: 3s; animation-name: tho; } @keyframes tho { from { rotate: -2.4deg; translate: 0 calc(var(--t) * .01); } to { rotate: 2.4deg; translate: 0 calc(var(--t) * -.024); } }
+.k-bay { animation-name: bay; } @keyframes bay { 0% { translate: calc(var(--t) * -.032) calc(var(--t) * .012); rotate: -3deg; } 50% { translate: 0 calc(var(--t) * -.028); } 100% { translate: calc(var(--t) * .032) 0; rotate: 3deg; } }
 .k-song { animation-name: song; } @keyframes song { from { translate: calc(var(--t) * var(--a, 1.5) / -100) 0; } to { translate: calc(var(--t) * var(--a, 1.5) / 100) calc(var(--t) * .012); } }
 .k-phi { --d: .75s; animation-name: phi; } @keyframes phi { from { rotate: -1.6deg; translate: 0 calc(var(--t) * .004); } to { rotate: 1.8deg; translate: 0 calc(var(--t) * -.016); } }
 .k-lua { --d: .7s; animation-name: lua; } @keyframes lua { 0% { scale: 1 .92; rotate: -4deg; } 45% { scale: .95 1.08; } 100% { scale: 1.05 1; rotate: 5deg; } }
@@ -34,11 +34,25 @@ m-lop .k2-dap2 { animation-name: dap; animation-duration: .75s; animation-direct
 m-lop .k2-lua { animation-name: bung; animation-duration: .5s; } @keyframes bung { from { rotate: -1.5deg; scale: 1; } to { rotate: 2deg; scale: 1.03 1.05; } }
 m-lop .k2-chat { animation-name: chat; animation-duration: 1.9s; } @keyframes chat { from { rotate: -3deg; } to { rotate: 6deg; } }
 
+/* Vệt sáng lụa lướt qua ảnh sản phẩm, cánh hoa bay trong tranh truyện (Chú Cuội là cảnh đêm nên dùng đom đóm) */
+m-tranh[data-src*="/sp-"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, #fff0 40%, #fff5dc80 50%, #fff0 60%); translate: -110% 0; animation: lua-bong 6.5s ease-in-out calc(var(--i, 0) * .35s) infinite paused; }
+@keyframes lua-bong { 0%, 55% { translate: -110% 0; } 85%, 100% { translate: 110% 0; } }
+m-tranh[data-src*="/tale-"]::before, m-tranh[data-src*="/tale-"]::after { content: ""; position: absolute; z-index: 1; inset: -100% 0 0; pointer-events: none; animation: hoa-bay 13s linear infinite paused; --g: #ff8fb4 0 60%, #e0457f 92%, #e0457f00;
+  background: radial-gradient(7px 4px at 12% 22%, var(--g)), radial-gradient(4px 6px at 34% 78%, var(--g)), radial-gradient(6px 4px at 61% 46%, var(--g)), radial-gradient(4px 5px at 87% 8%, var(--g)); background-size: 100% 50%; }
+m-tranh[data-src*="/tale-"]::after { scale: -1 1; animation-duration: 19s; animation-delay: -7s; }
+/* Lặp đúng một ô nền (nửa chiều cao) nên không thấy chỗ nối */
+@keyframes hoa-bay { 0% { transform: none; } 25% { transform: translate(3%, 12.5%); } 50% { transform: translate(-1%, 25%); } 75% { transform: translate(-3%, 37.5%); } 100% { transform: translate(0, 50%); } }
+m-tranh[data-src*="/tale-chu-cuoi"]::before, m-tranh[data-src*="/tale-chu-cuoi"]::after { inset: 0; animation: dom-dom 5s ease-in-out infinite alternate paused; --g: #fff3b0 0 2px, #ffd45ebb 4px, #ffd45e00 11px;
+  background: radial-gradient(circle at 14% 62%, var(--g)), radial-gradient(circle at 37% 38%, var(--g)), radial-gradient(circle at 66% 70%, var(--g)), radial-gradient(circle at 88% 45%, var(--g)); }
+m-tranh[data-src*="/tale-chu-cuoi"]::after { animation: dom-dom 3.7s ease-in-out -2s infinite alternate-reverse paused; }
+@keyframes dom-dom { 0% { transform: translate(-2%, 5%); opacity: .1; } 35% { opacity: 1; } 60% { transform: translate(2%, -1%); opacity: .35; } 100% { transform: translate(-1%, -6%); opacity: 1; } }
+m-tranh.live::before, m-tranh.live::after { animation-play-state: running !important; }
+
 /* Rê chuột vào sản phẩm: nghiêng theo tay, món bên trong đung đưa mạnh hơn */
 .nghieng { transition: transform .35s cubic-bezier(.2, .8, .3, 1), box-shadow .35s; will-change: transform; }
 .nghieng.ro { transition-duration: .08s, .35s; transform: perspective(900px) rotateX(calc(var(--ry) * -9deg)) rotateY(calc(var(--rx) * 11deg)) scale(1.025); box-shadow: calc(var(--rx) * -18px) calc(18px - var(--ry) * 12px) 44px #05020daa; }
 @media (hover: hover) {
-  a:hover .k-dung { --a: 8; --d: 1.5s; } a:hover .k-tho { --d: 1.4s; }
+  a:hover .k-dung { --a: 6; --d: 1.5s; } a:hover .k-tho { --d: 1.4s; }
   .stagger a:hover m-tranh { box-shadow: 0 12px 34px #d81f6b55; }
   .tiles a img { transition: rotate .4s, scale .4s cubic-bezier(.3, 1.8, .5, 1); } .tiles a:hover img { scale: 1.18; rotate: -8deg; }
 }
@@ -61,6 +75,10 @@ main h1.step span { animation: len-x .9s cubic-bezier(.2, .9, .25, 1) .22s backw
 @keyframes len-x { from { opacity: 0; translate: -1em 0; } }
 .hero h1 span { background: linear-gradient(100deg, #ffa3bd 35%, #fff6e6 48%, #ffd071 54%, #ffa3bd 67%) 120% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: len-x .9s cubic-bezier(.2, .9, .25, 1) .22s backwards, loe 7s ease-in-out 1.4s infinite; }
 @keyframes loe { 0%, 40% { background-position: 120% 0; } 85%, 100% { background-position: -40% 0; } }
+/* Tiêu đề trang: từng chữ bật lên, rồi thỉnh thoảng gợn sóng */
+main h1.song-chu { animation: none; }
+.song-chu .chu { animation: chu .8s cubic-bezier(.25, 1.5, .5, 1) calc(var(--i) * 90ms) backwards, gon 6s ease-in-out calc(2s + var(--i) * 130ms) infinite; }
+@keyframes gon { 0%, 22%, 100% { transform: none; } 9% { transform: translateY(-.13em) rotate(-2deg); } 16% { transform: translateY(.03em) rotate(1deg); } }
 /* Tiêu đề mục: từng chữ nhảy lên khi cuộn tới */
 .chu { display: inline-block; }
 .cho .chu { opacity: 0; }
@@ -92,7 +110,7 @@ main h1.step span { animation: len-x .9s cubic-bezier(.2, .9, .25, 1) .22s backw
 .tinh *, .tinh ::before, .tinh ::after { animation: none !important; transition-duration: .01ms !important; }
 .tinh .cho, .tinh .cho .chu { opacity: 1 !important; }
 .tinh .dem i { display: none; }
-.tinh .logo::after { display: none; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } .dem i, .logo::after { display: none; } }
+.tinh .logo::after, .tinh m-tranh::before, .tinh m-tranh::after { display: none; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } .dem i, .logo::after, m-tranh::before, m-tranh::after { display: none !important; } }
 
 .hero-n { display: none; } @media (max-width: 700px) { .hero-w { display: none; } .hero-n { display: block; } }

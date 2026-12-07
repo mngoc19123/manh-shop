@@ -17,9 +17,9 @@ Mở http://localhost:3000. Trang quản trị ở `/quan-tri`, mật khẩu ch�
 
 ## Đưa lên mạng
 
-**Bản giới thiệu (GitHub Pages):** https://mngoc19123.github.io/manh-shop/. Chỉ để xem, không nhận đơn. `index.html` và `web/` do máy tạo, đừng sửa tay. Sau khi sửa giao diện hoặc sản phẩm trên máy, chạy `npm run pages` rồi commit và push.
+**Bản GitHub Pages:** https://mngoc19123.github.io/manh-shop/. Có giỏ hàng, đặt mua COD, giữ chỗ workshop, báo giá và tra cứu đơn; đơn về Google Sheet sau khi nối theo [nhan-don/HUONG-DAN.md](nhan-don/HUONG-DAN.md), chưa nối thì chỉ chạy thử. Không có trang quản trị online và lời nhắn NFC. `index.html` và `web/` do máy tạo, đừng sửa tay. Sau khi sửa giao diện hoặc sản phẩm trên máy, chạy `npm run pages` rồi commit và push.
 
-**Bản bán hàng thật (Hostinger):** xem [HUONG-DAN-DEPLOY.md](HUONG-DAN-DEPLOY.md).
+**Bản đầy đủ (Hostinger):** xem [HUONG-DAN-DEPLOY.md](HUONG-DAN-DEPLOY.md).
 
 ## Sửa ở đâu
 
@@ -29,6 +29,7 @@ Mở http://localhost:3000. Trang quản trị ở `/quan-tri`, mật khẩu ch�
 | Nền đêm, màu chữ và ô của trang khách | Đầu file `public/css/nen-dem.css` |
 | Tranh nền (hoa đào, đèn lồng, quầng sáng) | `art/night.js` và cuối `art/build.js`, rồi chạy `node art/build.js nen-dem` |
 | Màu nút, phông chữ, màu trang quản trị | Đầu file `public/css/site.css` |
+| Giỏ hàng và form của bản GitHub Pages | `public/js/tinh.js`; nơi nhận đơn ở `public/js/noi-nhan-don.js` |
 | Logo chữ "Mảnh" và biểu tượng trên tab | `art/logo.js`, rồi chạy `node art/logo.js`; hoặc thay thẳng `public/logo.svg`, `public/favicon.svg` |
 | Nội dung sáu truyện | `src/tales.js` |
 | Mức giá hộp quà doanh nghiệp | `PACKS` trong `src/util.js` |
