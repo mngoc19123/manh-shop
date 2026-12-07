@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { C, defs, patch, at, line, rnd, reseed } from './fabric.js';
 import * as M from './motifs.js';
 import { productArt } from './products.js';
-import { night, nightDefs, branch, lantern } from './night.js';
+import * as L from './lua.js';
 import { mv, layered, flat } from './layers.js';
 
 const out = fileURLToPath(new URL('../public/art/', import.meta.url));
@@ -174,20 +174,14 @@ await scene('workshop', 1600, 900, [quilt(1600, 900, 7, 4, ['vang', 'hoaVang', '
   patch('M-40 690H1640V940H-40Z', 'nau', { gold: 5 }) + patch('M60 660H1540V760H60Z', 'tcSonN', { gold: 4, inset: 12 }) +
   spool(180, 690, 'son') + spool(560, 700, 'bien') + spool(1060, 695, 'ngoc') + at(400, 700, .8, M.slipper()) + at(760, 690, .9, M.thi()) + at(880, 700, .7, M.thi()) + at(1440, 690, .8, M.bowl()), ...birdL(1250, 690, .75, [], { a: .4 })], { q: 78 });
 
-// ---------- Nền đêm ----------
-async function plain(name, w, h, body, q = 80) {
-  if (only && !name.includes(only)) return;
-  await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`), { unlimited: true }).webp({ quality: q, alphaQuality: 90 }).toFile(`${out}${name}.webp`);
-  console.log(name);
-}
-await plain('nen-dem', 1920, 1200, night(1920, 1200, {
-  glows: [[1750, 160, 820, '#c2186a', .62], [120, 980, 860, '#0f7f8c', .5], [60, 120, 560, '#6a1fa0', .5], [1500, 1180, 640, '#d0341f', .42]],
-  bokeh: 22, petals: 26, branches: [[1960, 40, 157, 820, 26, 41], [-40, 1160, -30, 700, 24, 77]], lanterns: []
-}), 82);
-await plain('nen-dem-m', 900, 1600, night(900, 1600, {
-  glows: [[860, 160, 760, '#c2186a', .62], [40, 1300, 800, '#0f7f8c', .5], [40, 620, 500, '#6a1fa0', .42], [860, 1560, 460, '#d0341f', .36]],
-  bokeh: 16, petals: 18, branches: [[940, 60, 150, 560, 20, 41], [-40, 1500, -34, 520, 18, 77]], lanterns: []
-}), 80);
-await plain('canh-dao', 1100, 760, `<defs>${nightDefs}</defs>${branch(1130, 130, 163, 880, 26, 41)}`, 84);
-await plain('den-long', 340, 400, `<defs>${nightDefs}</defs>${lantern(170, 200, 1)}`, 84);
+// ---------- Nền lụa đỏ (art/lua.js) ----------
+const wrap = (w, h, body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`);
+const save = async (name, img, q) => { if (only && !name.includes(only)) return; await img().webp({ quality: q, alphaQuality: 88 }).toFile(`${out}${name}.webp`); console.log(name); };
+await save('nen-lua', () => L.silk(1920, 1200).composite([{ input: wrap(1920, 1200, L.overlay(1920, 1200, { n: 170, branches: [[1960, 1180, -118, 780, 13, 41], [1700, 1230, -100, 520, 9, 12], [-30, 1180, -62, 560, 10, 77]] })) }]), 80);
+await save('nen-lua-m', () => L.silk(900, 1600).composite([{ input: wrap(900, 1600, L.overlay(900, 1600, { n: 110, branches: [[930, 1590, -118, 640, 11, 41], [-30, 1580, -66, 460, 8, 77]] })) }]), 78);
+await save('lua-vang', () => L.goldRibbon(1800, 560), 84);
+await save('rem-lua', () => L.drape(900, 620), 82);
+await save('den-long', () => sharp(wrap(340, 400, `<defs>${L.overlayDefs}</defs>${L.lantern(170, 200, 1)}`)), 84);
+await scene('roi-hoa', 960, 460, L.spray(), { q: 84 });
+await scene('roi-bong', 340, 340, L.single(), { q: 84 });
 if (Object.keys(made).length) await saveScenes();

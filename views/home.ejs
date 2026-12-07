@@ -2,6 +2,7 @@
 <% const side = open[0] || twins[0], end = open.map(p => p.preorder_end).filter(Boolean).sort()[0]; %>
 <section class="hero">
   <div class="hero-pic"><% const heroAlt = t('Tranh vải chắp: hai người mặc áo dài và áo ngũ thân cùng nâng một dải thổ cẩm, phía sau là Tháp Rùa, Chùa Một Cột và chùa Thiên Mụ', 'Patchwork picture: two people in traditional dress hold one long brocade strip, with Turtle Tower, the One Pillar Pagoda and Thiên Mụ Pagoda behind them'); %><%- tranh('/art/hero.webp', { cls: 'hero-w', alt: heroAlt }) %><%- tranh('/art/hero-m.webp', { cls: 'hero-n', alt: heroAlt }) %></div>
+  <%- tranh('/art/roi-bong.webp', { cls: 'hoa hoa-bong hoa-hero' }) %>
   <a class="stamp" href="#sau-truyen" aria-label="<%= t('Xuống phần sáu truyện', 'Jump to the six tales') %>"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <div class="hero-low">
     <div class="hero-text">
@@ -14,6 +15,7 @@
 </section>
 
 <section class="tales-band" id="sau-truyen">
+  <m-tranh class="dai-vang" style="--R:3.2143" aria-hidden="true"><m-khung><m-lop class="k-dai" style="left:0;top:0;width:100%;height:100%"><img src="/art/lua-vang.webp" alt="" loading="lazy"></m-lop></m-khung></m-tranh>
   <div class="wrap head-row"><h2 class="step"><%= t('Mỗi món', 'Every piece') %> <span><%= t('một truyện cổ', 'starts with a tale') %></span></h2>
     <div class="deck-nav" hidden data-deck-nav><button type="button" data-go="-1" aria-label="<%= t('Truyện trước', 'Previous tale') %>"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-go="1" aria-label="<%= t('Truyện sau', 'Next tale') %>"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <ul class="deck" data-deck><% for (const x of TALES) { %><li style="--bg:<%= x.bg %>;--ink:<%= x.ink %>"><a href="<%= u('/truyen/' + x.slug) %>"><%- tranh(`/art/tale-${x.slug}.webp`) %><b><%= x[lang] %></b><span><%= L(x, 'line') %></span><%- include('partials/arrow') %></a></li><% } %></ul>
@@ -24,7 +26,7 @@
     <p><%= t('Chúng mình chỉ may đúng số bạn đặt. Đặt xong, Mảnh gọi xác nhận rồi mới cắt vải. Bạn trả tiền khi nhận hàng.', 'We sew only what you order. We call to confirm before cutting any fabric, and you pay on delivery.') %></p>
     <% if (end) { %><p class="count" data-countdown="<%= end %>" data-units="<%= t('ngày,giờ,phút,giây', 'days,hours,min,sec') %>"><%= t('Đóng lúc', 'Closes') %> <%= date(end) %></p><% } %></div>
   <ul class="cards cards-2"><% for (const p of open.slice(0, 2)) { %><%- include('partials/card', { p }) %><% } %></ul>
-  <%- tranh('/art/roi-ngua.webp', { cls: 'drop-horse' }) %>
+  <%- tranh('/art/roi-ngua.webp', { cls: 'drop-horse' }) %><%- tranh('/art/roi-hoa.webp', { cls: 'hoa hoa-drop' }) %>
 </section>
 <% } %>
 
@@ -34,7 +36,7 @@
     <p><%= t('Twin set là hai món cắt từ cùng một dải vải. Bạn giữ một, người kia giữ một. Đặt cạnh nhau, hoa văn lại liền.', 'A twin set is two pieces cut from the same strip of cloth. You keep one, they keep the other. Side by side, the pattern meets again.') %></p>
     <p><%= t('Trong lớp vải có thẻ NFC nhỏ. Chạm điện thoại vào là mở ra trang riêng của hai người: lời nhắn, ảnh, một đoạn ghi âm.', 'A small NFC tag sits inside the cloth. Tap a phone and a page for just the two of you opens: a note, a photo, a voice recording.') %></p>
     <a class="btn" href="<%= u('/cua-hang?loai=twin') %>"><%= t('Xem các twin set', 'See twin sets') %></a></div>
-  <div class="twin-show"><a class="twin-big" style="--bg:<%= tale(big.tale).bg %>" href="<%= u('/san-pham/' + big.slug) %>" aria-label="<%= L(big, 'name') %>"><%- tranh(img(big)) %></a>
+  <div class="twin-show"><%- tranh('/art/roi-bong.webp', { cls: 'hoa hoa-bong' }) %><a class="twin-big" style="--bg:<%= tale(big.tale).bg %>" href="<%= u('/san-pham/' + big.slug) %>" aria-label="<%= L(big, 'name') %>"><%- tranh(img(big)) %></a>
     <ul><% for (const p of rest) { %><li><a class="float" href="<%= u('/san-pham/' + p.slug) %>"><img src="<%= img(p) %>" width="90" height="90" alt="" loading="lazy"><span><b><%= L(p, 'name') %></b><%= vnd(p.price) %></span></a></li><% } %></ul></div>
   <div class="split" data-split aria-hidden="true"><span></span><span></span></div>
 </section>

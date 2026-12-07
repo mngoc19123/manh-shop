@@ -48,7 +48,7 @@ const H = [
   [...arch(405), [459, 148, 21.5], [464, 176, 20.5], [481, 197, 15], [503, 192, 11], [512, 172, 9], [503, 156, 7], [490, 162, 4], [492, 172, 1]]
 ];
 const d = a => a.map(s => stroke(s)).join('');
-const grad = (id, y1, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="#fffaf0"/><stop offset=".42" stop-color="#ffdce4"/><stop offset=".72" stop-color="#ffb08f"/><stop offset="1" stop-color="#ffc94d"/></linearGradient>`;
+const grad = (id, y1, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="#fffaf0"/><stop offset=".42" stop-color="#ffeec2"/><stop offset=".72" stop-color="#ffc862"/><stop offset="1" stop-color="#f59a2b"/></linearGradient>`;
 
 writeFileSync('public/logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 16 526 192"><defs>${grad('g', 30, 205)}</defs><path fill="url(#g)" d="${d([...M, ...A, ...HOOK, ...N, ...H])}"/></svg>\n`);
-writeFileSync('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>${grad('g', 30, 205)}<linearGradient id="b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a51c5c"/><stop offset="1" stop-color="#1a0f2e"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#b)"/><path transform="translate(7.5 1.5) scale(.255)" fill="url(#g)" stroke="url(#g)" stroke-width="5" d="${d(M)}"/></svg>\n`);
+writeFileSync('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>${grad('g', 30, 205)}<linearGradient id="b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3261c"/><stop offset="1" stop-color="#4a0a0d"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#b)"/><path transform="translate(7.5 1.5) scale(.255)" fill="url(#g)" stroke="url(#g)" stroke-width="5" d="${d(M)}"/></svg>\n`);

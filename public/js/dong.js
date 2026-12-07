@@ -14,8 +14,9 @@
     btn.addEventListener('click', () => { store.set(root.classList.toggle('tinh') ? '1' : '0'); label(); wake(); });
   }
 
-  // Dải thổ cẩm trên trang chủ: cắt ảnh thành từng cột mảnh rồi đẩy lên xuống theo sóng
+  // Dải thổ cẩm và dải lụa vàng trên trang chủ: cắt ảnh thành từng cột mảnh rồi đẩy lên xuống theo sóng
   const ribbons = [];
+  let raf = 0;      // khai báo trước vòng lặp: ảnh có sẵn trong bộ nhớ thì init chạy ngay
   for (const lop of all('.k-dai')) {
     const im = lop.querySelector('img'), box = lop.closest('m-tranh');
     const init = () => {
@@ -36,13 +37,12 @@
     };
     if (im.complete && im.naturalWidth) init(); else im.addEventListener('load', init, { once: true });
   }
-  let raf = 0;
-  const loop = t => {
+  function loop(t) {
     raf = 0;
     const on = ribbons.filter(r => r.box.classList.contains('live') && r.box.offsetWidth);
     if (still() || !on.length) return;
     on.forEach(r => r.draw(t)); raf = requestAnimationFrame(loop);
-  };
+  }
   function wake() { if (!raf) raf = requestAnimationFrame(loop); }
 
   // Chỉ chạy tranh đang nhìn thấy
@@ -82,21 +82,21 @@
     // Lời kể của từng truyện
     const tell = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { tell.unobserve(e.target); words(e.target); e.target.classList.add('ke'); } }, { threshold: .3 });
     all('.tale-story p').forEach(p => tell.observe(p));
+  }
 
-    // Nền: cánh đào rơi và hai chiếc đèn lồng
-    const sky = document.createElement('div'), r = (a, b) => a + Math.random() * (b - a);
-    sky.className = 'dem'; sky.setAttribute('aria-hidden', 'true');
-    for (let i = innerWidth < 760 ? 9 : 18; i--;) {
-      const p = document.createElement('i');
-      for (const [k, v] of Object.entries({ x: r(-5, 100) + 'vw', c: r(9, 19) + 'px', d: r(13, 26) + 's', s: r(0, 26) + 's', o: r(.35, .8), gio: r(-6, 16) + 'vw' })) p.style.setProperty('--' + k, v);
-      sky.append(p);
-    }
-    document.body.append(sky);
+  // Nền: rèm lụa, cánh hoa batik rơi, bụi vàng lấp lánh, hai chiếc đèn lồng
+  const sky = document.createElement('div'), r = (a, b) => a + Math.random() * (b - a), narrow = innerWidth < 760;
+  sky.className = 'dem'; sky.setAttribute('aria-hidden', 'true');
+  const art = (f, cls) => sky.append(Object.assign(new Image(), { src: new URL('../art/' + f + '.webp', here), alt: '', className: cls }));
+  art('rem-lua', 'rem');
+  if (!still()) {
+    const bits = (tag, n, make) => { while (n--) { const p = document.createElement(tag); for (const [k, v] of Object.entries(make(n))) p.style.setProperty('--' + k, v); sky.append(p); } };
+    const hue = ['linear-gradient(160deg, #ff8a6c, #c3201d)', 'linear-gradient(160deg, #fffaf0, #f0c88a)', 'linear-gradient(160deg, #ffe39a, #f09a2c)'];
+    bits('i', narrow ? 9 : 18, i => ({ m: hue[i % 3], x: r(-5, 100) + 'vw', c: r(10, 21) + 'px', d: r(13, 26) + 's', s: r(0, 26) + 's', o: r(.5, .9), gio: r(-6, 16) + 'vw' }));
+    bits('b', narrow ? 14 : 34, () => ({ x: r(0, 100) + 'vw', y: r(4, 98) + 'vh', c: r(5, 15) + 'px', d: r(2.6, 6.5) + 's', s: r(0, 6) + 's' }));
   }
-  if (innerWidth > 1180) {
-    const sky = document.querySelector('.dem') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'dem' }));
-    for (const n of [1, 2]) sky.append(Object.assign(new Image(), { src: new URL('../art/den-long.webp', here), alt: '', className: 'den den-' + n }));
-  }
+  if (innerWidth > 1180) for (const n of [1, 2]) art('den-long', 'den den-' + n);
+  document.body.append(sky);
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // Rê chuột trên tranh lớn: lớp gần dịch nhiều, lớp xa dịch ít

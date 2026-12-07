@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 const S = JSON.parse(readFileSync(new URL('./scenes.json', import.meta.url), 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-const CUT = new Set(['roi-chim', 'roi-ngua']);
+const CUT = new Set(['roi-chim', 'roi-ngua', 'roi-hoa', 'roi-bong']);
 
 export function tranh(src, { alt = '', cls = '', eager = false, attrs = '', w = 800, h = 800 } = {}) {
   const name = src.match(/^\/art\/([\w-]+)\.webp$/)?.[1], s = S[name], load = eager ? '' : ' loading="lazy"';

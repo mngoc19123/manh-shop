@@ -15,7 +15,7 @@ const prod = process.env.NODE_ENV === 'production';
 
 export function createApp(db) {
   const app = express();
-  const version = Math.max(...['css/site.css', 'js/site.js', 'css/admin.css', 'css/nen-dem.css', 'css/dong.css', 'js/dong.js', 'logo.svg'].map(f => +statSync(path('public/' + f)).mtime)).toString(36);
+  const version = Math.max(...['css/site.css', 'js/site.js', 'css/admin.css', 'css/nen-lua.css', 'css/dong.css', 'js/dong.js', 'logo.svg'].map(f => +statSync(path('public/' + f)).mtime)).toString(36);
   app.set('view engine', 'ejs').set('views', path('views')).set('trust proxy', 1).disable('x-powered-by');
   app.use(helmet({
     contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'", "'unsafe-inline'"], 'img-src': ["'self'", 'data:', 'blob:'], 'media-src': ["'self'", 'blob:'], 'font-src': ["'self'"], 'upgrade-insecure-requests': prod ? [] : null } },

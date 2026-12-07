@@ -26,8 +26,8 @@ Mở http://localhost:3000. Trang quản trị ở `/quan-tri`, mật khẩu ch�
 | Muốn đổi | Chỗ sửa |
 | --- | --- |
 | Sản phẩm, ảnh, giá, tồn kho, workshop, liên hệ, phí giao | Trang quản trị |
-| Nền đêm, màu chữ và ô của trang khách | Đầu file `public/css/nen-dem.css` |
-| Tranh nền (hoa đào, đèn lồng, quầng sáng) | `art/night.js` và cuối `art/build.js`, rồi chạy `node art/build.js nen-dem` |
+| Nền lụa đỏ, vàng kim, màu chữ và ô của trang khách | Đầu file `public/css/nen-lua.css` |
+| Tranh nền (lụa đỏ, dải lụa vàng, hoa batik, cành mai, đèn lồng) | `art/lua.js` và cuối `art/build.js`, rồi chạy `node art/build.js lua` (hoa batik: `node art/build.js roi-`) |
 | Màu nút, phông chữ, màu trang quản trị | Đầu file `public/css/site.css` |
 | Giỏ hàng và form của bản GitHub Pages | `public/js/tinh.js`; nơi nhận đơn ở `public/js/noi-nhan-don.js` |
 | Logo chữ "Mảnh" và biểu tượng trên tab | `art/logo.js`, rồi chạy `node art/logo.js`; hoặc thay thẳng `public/logo.svg`, `public/favicon.svg` |
