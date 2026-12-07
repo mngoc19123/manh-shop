@@ -8,3 +8,4 @@ data/
 /*.png
 /giao diện web/
 /*.pdf
+dist/

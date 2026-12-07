@@ -39,3 +39,9 @@ Mở http://localhost:3000. Trang quản trị ở `/quan-tri`, mật khẩu ch�
 | Chuyển động (tốc độ, biên độ) | `public/css/dong.css`, `public/js/dong.js`; phần nào trong tranh động thì ở các lệnh `mv(...)` trong `art/build.js` |
 
 Phông Phudu và Be Vietnam Pro dùng giấy phép OFL, kèm trong `public/fonts`.
+
+## Đăng web từ repo private (Cloudflare Pages)
+
+Cloudflare chỉ đăng thư mục `dist/` do `dong-goi.js` gom ra (trang khách xem, ảnh, CSS, JS), không đăng code máy chủ. Cài đặt khi nối repo: production branch `main`, framework preset **None**, build command `node dong-goi.js`, build output directory `dist`. Thêm biến `SKIP_DEPENDENCY_INSTALL` = `1` để khỏi cài thư viện không dùng tới.
+
+Cập nhật web: sửa, chạy `npm run pages`, commit, push; Cloudflare tự đăng lại. Dùng tên miền riêng thì thêm biến `PAGES_URL`. Sau khi có địa chỉ mới, đổi `TRANG_WEB` trong `nhan-don/Code.gs` cho khớp.

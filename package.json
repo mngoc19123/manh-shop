@@ -13,6 +13,7 @@
     "dev": "node --watch server.js --dev",
     "test": "node --test",
     "pages": "node xuat-tinh.js",
+    "dong-goi": "node dong-goi.js",
     "art": "node art/build.js && node art/logo.js"
   },
   "dependencies": {
