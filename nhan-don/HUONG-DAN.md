@@ -2,7 +2,7 @@
 
 Làm một lần, khoảng 10 phút, miễn phí. Nên dùng tài khoản Google chung của nhóm: email báo đơn gửi về chính tài khoản này.
 
-Khi chưa nối, web chạy thử: khách bấm được mọi bước nhưng thấy dòng "Trang đang chạy thử" và đơn không tới Mảnh.
+Khi chưa nối, đơn không tự tới Mảnh: ở bước cuối khách thấy "Còn một bước nữa" và nút chép nội dung đơn để nhắn cho Mảnh.
 
 ## 1. Tạo trang tính
 
@@ -35,7 +35,7 @@ Mở `public/js/noi-nhan-don.js`, dán đường dẫn vào giữa hai dấu nh�
 window.NOI_NHAN_DON = 'https://script.google.com/macros/s/.../exec';
 ```
 
-Commit và push (hoặc sửa thẳng file này trên GitHub). Khoảng 10 phút sau, dòng "Trang đang chạy thử" biến mất. Đặt thử một đơn, xem đơn hiện trong trang tính rồi đổi trạng thái đơn đó thành **Đã hủy**.
+Commit và push (hoặc sửa thẳng file này trên GitHub). Khoảng 10 phút sau, đặt thử một đơn: bước cuối phải hiện "Mảnh đã nhận đơn của bạn". Xem đơn hiện trong trang tính, rồi đổi trạng thái đơn đó thành **Đã hủy**.
 
 ## Dùng hằng ngày
 

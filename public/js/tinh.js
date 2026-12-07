@@ -76,7 +76,17 @@
       reset(REASON[r.loi]?.(r) || t('Thông tin chưa được nhận. Kiểm tra lại các ô rồi gửi lại nhé.', 'We could not accept this. Check the fields and try again.'));
     } catch { reset(t('Chưa gửi được, có thể do mạng. Thông tin bạn nhập vẫn còn, bấm gửi lại nhé.', 'Could not send, possibly a network problem. Your details are still here, so please try again.')); }
   }
-  const trial = what => `<p class="note" role="status"><b>${t('Trang đang chạy thử.', 'This site is in test mode.')}</b> ${what}</p>`;
+  // Chưa nối nơi nhận đơn: không báo "đã nhận", mà để khách chép nội dung rồi nhắn cho Mảnh
+  const byHand = rows => `<p>${t('Bấm nút để chép nội dung, rồi nhắn cho Mảnh để được xác nhận.', 'Copy the details, then message them to Mảnh so we can confirm.')}</p><p><button type="button" class="btn" data-chep="${esc(rows.filter(Boolean).join('\n'))}">${t('Chép nội dung', 'Copy details')}</button></p>`;
+  document.addEventListener('click', async e => {
+    const b = e.target.closest?.('[data-chep]'); if (!b) return;
+    let ok = true;
+    try { await navigator.clipboard.writeText(b.dataset.chep); } catch { // trình duyệt trong Facebook, Zalo hay chặn cách trên
+      const x = document.createElement('textarea'); x.value = b.dataset.chep; x.style.cssText = 'position:fixed;opacity:0'; document.body.append(x); x.select();
+      ok = document.execCommand('copy'); x.remove(); b.focus();
+    }
+    say(ok ? t('Đã chép. Dán vào tin nhắn gửi Mảnh nhé.', 'Copied. Paste it into a message to Mảnh.') : t('Trình duyệt không cho chép. Bạn chụp màn hình gửi Mảnh nhé.', 'Your browser blocked copying. Please send Mảnh a screenshot.'));
+  });
 
   const ACT = {
     them(f, d) {
@@ -106,7 +116,7 @@
       send(f, 'W', { loai: 'workshop', ...d, phone: phone(d.phone) }, (code, thu) => {
         const box = document.createElement('div'), what = `${esc(d.seats)} ${t('chỗ', 'seat(s)')}, ${esc(name(w))}, ${esc(f.elements.workshop_id.selectedOptions[0].text.split(' · ')[0])}.`;
         box.className = 'sum'; box.tabIndex = -1;
-        box.innerHTML = thu ? `<h2>${t('Đã thử giữ chỗ', 'Test booking done')}</h2><p>${what}</p>` + trial(t('Yêu cầu này chưa được gửi tới Mảnh nên chưa giữ chỗ thật.', 'This request did not reach Mảnh, so no seat is held.'))
+        box.innerHTML = thu ? `<h2>${t('Còn một bước nữa', 'One more step')}</h2><p>${what}</p>` + byHand([`${t('Giữ chỗ workshop', 'Workshop booking')} ${code}`, `${f.elements.workshop_id.selectedOptions[0].text}`, `${d.seats} ${t('chỗ', 'seat(s)')}`, `${d.name}, ${phone(d.phone)}`, d.email])
           : `<h2>${t('Đã giữ chỗ cho bạn', 'Your seats are held')}</h2><p>${t('Mã', 'Code')} <b class="code">${code}</b></p><p>${what} ${t('Mảnh sẽ gọi để xác nhận. Bạn trả tiền tại buổi học.', 'We will call to confirm. You pay at the session.')}</p>`;
         f.replaceWith(box); box.focus();
       });
@@ -116,7 +126,7 @@
       if (Object.keys(errors).length) return showErrors(f, errors);
       send(f, 'B', { loai: 'bao-gia', ...d, phone: phone(d.phone) }, (code, thu) => {
         const box = document.createElement('div'); box.className = 'narrow'; box.tabIndex = -1;
-        box.innerHTML = `<h2>${thu ? t('Đã thử gửi yêu cầu', 'Test request done') : t('Đã nhận yêu cầu ', 'We have your request ') + code}</h2>${thu ? trial(t('Yêu cầu này chưa được gửi tới Mảnh.', 'This request did not reach Mảnh.')) : `<p class="lead">${t(`Mảnh sẽ liên hệ ${esc(d.contact)} qua ${esc(d.email)} trong 2 ngày làm việc.`, `We will write to ${esc(d.contact)} at ${esc(d.email)} within 2 working days.`)}</p>`}<p>${+d.qty} set, ${t('ước tính', 'estimated at')} <b>${vnd(d.qty * M.packs[d.pack].price)}</b>. ${t('Giá chính thức nằm trong báo giá.', 'The final price will be in your quote.')}</p>`;
+        box.innerHTML = `<h2>${thu ? t('Còn một bước nữa', 'One more step') : t('Đã nhận yêu cầu ', 'We have your request ') + code}</h2>${thu ? byHand([`${t('Yêu cầu báo giá', 'Quote request')} ${code}`, `${+d.qty} set, ${t('hộp', 'box')} ${name(M.packs[d.pack])}, ${M.kinds[d.kind][en ? 1 : 0]}`, d.needed_by && `${t('Cần trước', 'Needed by')} ${d.needed_by}`, d.company, `${d.contact}, ${phone(d.phone)}, ${d.email}`, d.message]) : `<p class="lead">${t(`Mảnh sẽ liên hệ ${esc(d.contact)} qua ${esc(d.email)} trong 2 ngày làm việc.`, `We will write to ${esc(d.contact)} at ${esc(d.email)} within 2 working days.`)}</p>`}<p>${+d.qty} set, ${t('ước tính', 'estimated at')} <b>${vnd(d.qty * M.packs[d.pack].price)}</b>. ${t('Giá chính thức nằm trong báo giá.', 'The final price will be in your quote.')}</p>`;
         const top = f.closest('section'); f.previousElementSibling?.remove(); f.replaceWith(box); box.focus({ preventScroll: true }); top.scrollIntoView();
       });
     },
@@ -177,8 +187,8 @@
   // ---------- Xem đơn ----------
   function showOrder(o) {
     const steps = ['new', 'confirmed', 'making', 'shipping', 'done'], at = steps.indexOf(o.status), main = one('main');
-    main.innerHTML = `<section class="wrap pad-s order"><h1 tabindex="-1">${o.thu ? t('Đơn chạy thử', 'Test order') : o.status === 'new' ? t('Mảnh đã nhận đơn của bạn', 'We have your order') : t('Đơn hàng của bạn', 'Your order')}</h1><p class="lead">${t('Mã đơn', 'Order code')} <b class="code">${esc(o.code)}</b></p>
-      ${o.thu ? trial(t('Đơn này chỉ nằm trên máy của bạn, chưa được gửi tới Mảnh và sẽ không được giao.', 'This order exists only on your device. It did not reach Mảnh and will not be delivered.')) : `${o.status === 'new' ? `<p>${t('Mảnh sẽ gọi số', 'We will call')} <b>${esc(o.phone)}</b> ${o.pre ? t('để xác nhận trước khi cắt vải.', 'to confirm before we cut the fabric.') : t('để xác nhận trước khi gửi hàng.', 'to confirm before we ship.')} ${t('Giữ lại mã đơn để tra cứu sau nhé.', 'Keep the order code so you can track it later.')}</p>` : ''}
+    main.innerHTML = `<section class="wrap pad-s order"><h1 tabindex="-1">${o.thu ? t('Còn một bước nữa', 'One more step') : o.status === 'new' ? t('Mảnh đã nhận đơn của bạn', 'We have your order') : t('Đơn hàng của bạn', 'Your order')}</h1><p class="lead">${t('Mã đơn', 'Order code')} <b class="code">${esc(o.code)}</b></p>
+      ${o.thu ? byHand([`${t('Đơn hàng', 'Order')} ${o.code}`, ...o.items.map(i => `${name(i)} × ${i.qty}`), `${t('Tổng', 'Total')} ${vnd(o.total)}`, `${o.name}, ${o.phone}`, `${o.address}, ${o.province}`, o.email, o.note]) : `${o.status === 'new' ? `<p>${t('Mảnh sẽ gọi số', 'We will call')} <b>${esc(o.phone)}</b> ${o.pre ? t('để xác nhận trước khi cắt vải.', 'to confirm before we cut the fabric.') : t('để xác nhận trước khi gửi hàng.', 'to confirm before we ship.')} ${t('Giữ lại mã đơn để tra cứu sau nhé.', 'Keep the order code so you can track it later.')}</p>` : ''}
       ${o.status === 'cancelled' ? `<p class="note"><b>${t('Đơn này đã hủy.', 'This order was cancelled.')}</b></p>` : `<ol class="steps">${steps.map((s, i) => `<li class="${i < at ? 'past' : i === at ? 'now' : ''}"${i === at ? ' aria-current="step"' : ''}>${M.status[s][en ? 1 : 0]}</li>`).join('')}</ol>`}`}
       <div class="two"><div class="panel"><ul class="mini">${o.items.map(i => `<li><span>${esc(name(i))} × ${+i.qty}</span><b>${vnd(i.price * i.qty)}</b></li>`).join('')}</ul>${sumHtml(o)}</div><aside class="sum"><p>${t('Trả tiền khi nhận hàng.', 'Pay on delivery.')}${o.address ? ` ${t('Giao tới:', 'Shipping to:')} ${esc(o.name)}, ${esc(o.address)}, ${esc(o.province)}` : ''}</p><a class="btn" href="${page('/cua-hang')}">${t('Xem thêm sản phẩm', 'Keep browsing')}</a></aside></div></section>`;
     scrollTo(0, 0); one('h1', main).focus({ preventScroll: true });
@@ -206,10 +216,6 @@
     seats();
     if (live()) fetch(window.NOI_NHAN_DON).then(r => r.json()).then(r => { for (const [id, n] of Object.entries(r.cho || {})) if (M.workshops[id]) M.workshops[id].cho = Math.max(0, M.workshops[id].cho - n); if (book.isConnected) seats(); }).catch(() => { });
   }
-
-  // Chưa nối nơi nhận đơn thì nói trước khi khách nhập thông tin
-  if (!live()) for (const f of document.querySelectorAll('[data-gui="dat-hang"], [data-gui="workshop"], [data-gui="bao-gia"]'))
-    one('button:not([type=button])', f).insertAdjacentHTML('beforebegin', trial(t('Bạn có thể bấm thử mọi bước, nhưng thông tin chưa được gửi tới Mảnh.', 'You can try every step, but nothing is sent to Mảnh yet.')).replace(' role="status"', ''));
 
   count();
   addEventListener('storage', e => { if (e.key === 'manh-gio') { count(); if (cartBox) drawCart(); } });

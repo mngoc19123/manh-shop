@@ -17,7 +17,7 @@ Mở http://localhost:3000. Trang quản trị ở `/quan-tri`, mật khẩu ch�
 
 ## Đưa lên mạng
 
-**Bản GitHub Pages:** https://mngoc19123.github.io/manh-shop/. Có giỏ hàng, đặt mua COD, giữ chỗ workshop, báo giá và tra cứu đơn; đơn về Google Sheet sau khi nối theo [nhan-don/HUONG-DAN.md](nhan-don/HUONG-DAN.md), chưa nối thì chỉ chạy thử. Không có trang quản trị online và lời nhắn NFC. `index.html` và `web/` do máy tạo, đừng sửa tay. Sau khi sửa giao diện hoặc sản phẩm trên máy, chạy `npm run pages` rồi commit và push.
+**Bản GitHub Pages:** https://mngoc19123.github.io/manh-shop/. Có giỏ hàng, đặt mua COD, giữ chỗ workshop, báo giá và tra cứu đơn; đơn về Google Sheet sau khi nối theo [nhan-don/HUONG-DAN.md](nhan-don/HUONG-DAN.md), chưa nối thì khách chép nội dung đơn và tự nhắn cho Mảnh. Không có trang quản trị online và lời nhắn NFC. `index.html` và `web/` do máy tạo, đừng sửa tay. Sau khi sửa giao diện hoặc sản phẩm trên máy, chạy `npm run pages` rồi commit và push.
 
 **Bản đầy đủ (Hostinger):** xem [HUONG-DAN-DEPLOY.md](HUONG-DAN-DEPLOY.md).
 
