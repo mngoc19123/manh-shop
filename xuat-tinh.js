@@ -63,7 +63,7 @@ const getMedia = async m => {
 };
 for (const p of goods) if (picOf(p).startsWith('/media/')) await getMedia(picOf(p));
 const data = `window.MANH=${JSON.stringify({
-  open: set.shop_open === '1', ship: Number(set.ship_fee) || 0, free: Number(set.free_ship) || 0, max: 10, moq: U.MOQ, packs: U.PACKS, kinds: U.KINDS, status: U.ORDER_STATUS,
+  open: set.shop_open === '1', ship: Number(set.ship_fee) || 0, free: Number(set.free_ship) || 0, max: 10, moq: U.MOQ, lead: U.LEAD, lien: { facebook: set.facebook || '', phone: set.phone || '', email: set.email || '' }, packs: U.PACKS, kinds: U.KINDS, status: U.ORDER_STATUS,
   products: Object.fromEntries(goods.map(p => [p.id, { slug: p.slug, vi: p.name_vi, en: p.name_en || '', price: p.price, stock: p.stock, preorder: p.preorder, start: p.preorder_start, end: p.preorder_end, img: fileOf(picOf(p)) }])),
   workshops: Object.fromEntries(classes.map(w => [w.id, { vi: w.title_vi, en: w.title_en || '', at: w.starts_at, price: w.price, cho: w.capacity - w.booked }]))
 })};\n`;

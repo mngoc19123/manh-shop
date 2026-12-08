@@ -51,6 +51,9 @@ export function createApp(db) {
       date: (d, time) => U.fmtDate(d, lang, time),
       img: p => { const id = (p.images || '').split(',')[0]; return id ? `/media/${id}` : `/art/${p.art || 'emblem-' + p.tale}.webp`; },
       tranh, state: U.productState,
+      // Tên món xuống dòng theo cụm: "Cặp thẻ hành lý" / "Vàng Anh", không cắt giữa từ ghép
+      ten: p => { const n = res.locals.L(p, 'name'), m = !en && /^(\S+(?: [\p{Ll}\d]\S*)*) (\p{Lu}.*)$/u.exec(n), e = x => x.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); return m ? `<m-cum>${e(m[1])}</m-cum> <m-cum>${e(m[2])}</m-cum>` : e(n); },
+      dich: x => en ? `<small class="dich">${x.sub}</small>` : '',
       cartCount: Object.values(req.cart).reduce((a, b) => a + b, 0)
     });
     next();

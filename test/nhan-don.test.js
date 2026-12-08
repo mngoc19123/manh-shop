@@ -42,11 +42,12 @@ test('tra cứu cần đúng mã và số điện thoại, không lộ địa ch
 });
 
 test('workshop không nhận quá số chỗ, báo giá tính đúng', () => {
-  const g = moi(), w = (code, seats) => g.post({ loai: 'workshop', code, workshop_id: '7', name: 'An Thử', phone: '0901234567', email: '', seats });
+  const g = moi(), w = (code, seats) => g.post({ loai: 'workshop', code, workshop_id: '7', name: 'An Thử', phone: '0901234567', email: 'an@example.com', seats });
   assert.equal(w('W261207ABCD', '4').ok, true);
   assert.deepEqual(w('W261207ABCE', '3'), { ok: false, loi: 'cho', con: 2 });
   assert.deepEqual(g.get().cho, { 7: 4 });
   const q = { loai: 'bao-gia', code: 'B261207ABCD', pack: 'chuan', qty: '100', kind: 'tet', company: 'CLB', contact: 'An', phone: '0901234567', email: 'an@example.com', needed_by: '', message: '' };
   assert.equal(g.post({ ...q, qty: '10' }).ok, false);
+  assert.equal(g.post({ ...q, needed_by: '0004-04-23' }).ok, false);
   assert.equal(g.post(q).ok, true); assert.equal(g.sheets['Báo giá'].rows[1][10], 22000000);
 });

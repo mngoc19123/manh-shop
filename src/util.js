@@ -22,8 +22,8 @@ export const slugify = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u
 
 // Giờ nhập trong trang quản trị luôn là giờ Việt Nam
 export const fromVN = v => { const d = new Date(`${v}:00+07:00`); return /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v) && !Number.isNaN(+d) ? d.toISOString() : null; };
-export const toVN = iso => iso ? new Date(+new Date(iso) + 7 * 3600e3).toISOString().slice(0, 16) : '';
-export const fmtDate = (iso, lang = 'vi', time = true) => !iso ? '' : new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', ...(time && { hour: '2-digit', minute: '2-digit' }) }).format(new Date(iso));
+export const toVN = iso => iso && !noDate(iso) ? new Date(+new Date(iso) + 7 * 3600e3).toISOString().slice(0, 16) : '';
+export const fmtDate = (iso, lang = 'vi', time = true) => !iso ? '' : noDate(iso) ? (lang === 'en' ? 'Date sent by email' : 'Lịch gửi qua email') : new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', ...(time && { hour: '2-digit', minute: '2-digit' }) }).format(new Date(iso));
 
 export function productState(p) {
   if (!p.active) return 'hidden';
@@ -64,3 +64,11 @@ export const SIGNUP_STATUS = { new: ['Mới'], confirmed: ['Đã xác nhận'], 
 export const PACKS = { gon: { price: 180000, vi: 'Gọn', en: 'Simple' }, chuan: { price: 220000, vi: 'Chuẩn', en: 'Standard' }, rieng: { price: 260000, vi: 'May riêng', en: 'Bespoke' } };
 export const KINDS = { tet: ['Quà Tết', 'Tết gifts'], event: ['Sự kiện, ra mắt', 'Event or launch'], club: ['CLB, trường học', 'Club or university'], ngo: ['NGO, tổ chức', 'NGO or organisation'], other: ['Dịp khác', 'Something else'] };
 export const MOQ = 50;
+// Quà doanh nghiệp: ngày nhận sớm nhất sau 14 ngày, xa nhất một năm (tính theo ngày Việt Nam)
+export const LEAD = 14;
+export const dayVN = (n = 0) => new Date(Date.now() + 7 * 3600e3 + n * 86400e3).toISOString().slice(0, 10);
+export const okDay = v => /^\d{4}-\d\d-\d\d$/.test(v) && new Date(v + 'T00:00:00Z').toJSON()?.slice(0, 10) === v && v >= dayVN(LEAD) && v <= dayVN(365);
+export const dmy = v => v.split('-').reverse().join('/');
+// Workshop chưa chốt ngày: lưu ngày rất xa, web hiện "lịch gửi qua email"
+export const NO_DATE = '9999-12-31T00:00:00.000Z';
+export const noDate = iso => String(iso).startsWith('9999');

@@ -43,6 +43,7 @@ Commit và push (hoặc sửa thẳng file này trên GitHub). Khoảng 10 phút
 - **Hủy đơn:** chọn "Đã hủy". Số món hoặc số chỗ được trả lại để bán tiếp. Đừng xóa dòng.
 - **Tồn kho và số chỗ** trong trang quản trị trên máy là tổng số đem bán qua web này, tính cả món đã bán. Máy nhận đơn lấy số đó trừ đi các đơn chưa hủy. May thêm 10 cái thì cộng thêm 10.
 - Trang sản phẩm không tự đổi sang "Hết hàng" khi bán hết; khách được báo lúc bấm đặt. Muốn hiện "Hết hàng", đặt tồn kho bằng 0 trên máy rồi xuất lại. Khi may thêm, nhập lại tổng số gồm cả món đã bán.
+- **Workshop chưa chốt ngày:** web hẹn khách là lịch sẽ gửi qua email. Khi chốt, gửi email cho từng người trong trang **Workshop**, ghi ngày giờ, địa điểm, chủ đề và các hoạt động, rồi đổi trạng thái. Máy không tự gửi email này.
 - **Đổi giá, sản phẩm, lịch workshop:** sửa trong trang quản trị trên máy, chạy `npm run pages`, commit và push.
 - **Sửa `Code.gs`:** sau khi dán bản mới, vào **Triển khai > Quản lý các bản triển khai**, bấm bút chì, chọn **Phiên bản mới**. Cách này giữ nguyên đường dẫn.
 - Tài khoản Gmail thường có giới hạn số email gửi mỗi ngày. Hết lượt thì đơn vẫn vào trang tính, chỉ không có email báo.

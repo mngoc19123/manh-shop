@@ -4,16 +4,17 @@
   <div class="foot-in">
     <div class="foot-brand"><img class="wordmark" src="/logo.svg?v=<%= version %>" width="526" height="192" alt="Mảnh" loading="lazy"><p><%= t('Một mảnh của mình, theo bạn muôn nơi.', 'A little piece of me, wherever life takes you.') %></p></div>
     <nav aria-label="<%= t('Cuối trang', 'Footer') %>">
-      <a href="<%= u('/cua-hang') %>"><%= t('Cửa hàng', 'Shop') %></a><a href="<%= u('/qua-doanh-nghiep') %>"><%= t('Quà doanh nghiệp', 'Corporate gifts') %></a><a href="<%= u('/ve-manh') %>"><%= t('Về Mảnh', 'About Mảnh') %></a><a href="<%= u('/don-hang') %>"><%= t('Tra cứu đơn hàng', 'Track an order') %></a><a href="<%= u('/chinh-sach') %>"><%= t('Giao hàng, đổi trả, bảo mật', 'Delivery, returns, privacy') %></a>
+      <a href="<%= u('/cua-hang') %>"><%= t('Cửa hàng', 'Shop') %></a><a href="<%= u('/qua-doanh-nghiep') %>"><%= t('Quà doanh nghiệp', 'Corporate gifts') %></a><a href="<%= u('/nguon-goc') %>"><%= t('Tải ảnh QR để xem nguồn gốc', 'Check a QR code') %></a><a href="<%= u('/cham-nfc') %>"><%= t('Chạm NFC', 'Tap the NFC tag') %></a><a href="<%= u('/ve-manh') %>"><%= t('Về Mảnh', 'About Mảnh') %></a><a href="<%= u('/don-hang') %>"><%= t('Tra cứu đơn hàng', 'Track an order') %></a><a href="<%= u('/chinh-sach') %>"><%= t('Giao hàng, đổi trả, bảo mật', 'Delivery, returns, privacy') %></a>
     </nav>
-    <div class="foot-contact">
-      <% if (S.email) { %><a href="mailto:<%= S.email %>"><%= S.email %></a><% } %><% if (S.phone) { %><a href="tel:<%= S.phone %>"><%= S.phone %></a><% } %><% if (S.address) { %><span><%= S.address %></span><% } %>
-      <% for (const [k, n] of [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['shopee', 'Shopee'], ['tiktokshop', 'TikTok Shop']]) if (S[k]) { %><a href="<%= S[k] %>" rel="noopener" target="_blank"><%= n %></a><% } %>
+    <div class="foot-contact" id="lien-he"><h2><%= t('Liên hệ', 'Contact') %></h2>
+      <% if (S.facebook) { %><a href="<%= S.facebook %>" rel="noopener" target="_blank"><%= t('Nhắn qua Facebook', 'Message us on Facebook') %></a><% } %><% if (S.phone) { %><a href="tel:<%= S.phone %>"><%= S.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') %></a><% } %><% if (S.email) { %><a href="mailto:<%= S.email %>"><%= S.email %></a><% } %><% if (S.address) { %><span><%= S.address %></span><% } %>
+      <% for (const [k, n] of [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['shopee', 'Shopee'], ['tiktokshop', 'TikTok Shop']]) if (S[k]) { %><a href="<%= S[k] %>" rel="noopener" target="_blank"><%= n %></a><% } %>
       <% if (S.business) { %><small><%= S.business %></small><% } %>
       <button type="button" class="link nut-dong" hidden data-dong data-tat="<%= t('Tắt chuyển động', 'Turn off motion') %>" data-bat="<%= t('Bật chuyển động', 'Turn on motion') %>"></button>
     </div>
   </div>
 </footer>
 <%- tranh('/art/roi-hoa.webp', { cls: 'hoa hoa-tren' }) %><%- tranh('/art/roi-hoa.webp', { cls: 'hoa hoa-duoi' }) %>
+<% if (S.facebook) { %><a class="nut-nhan" href="<%= S.facebook %>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><%= t('Nhắn Mảnh', 'Message us') %></span></a><% } %>
 <div class="toast" role="status" aria-live="polite" data-toast data-view="<%= t('Xem giỏ hàng', 'View cart') %>" data-href="<%= u('/gio-hang') %>"></div>
 </body></html>

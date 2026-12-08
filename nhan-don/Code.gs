@@ -71,12 +71,12 @@ function workshop(d) {
   var w = lay(duLieu().workshops, d.workshop_id), seats = Number(d.seats), ten = chu(d.name, 120), tel = sdt(d.phone), mail = chu(d.email, 160), giu = 0;
   if (daCo('Workshop', d.code)) return { ok: true };
   if (!w || w.at < new Date().toISOString()) return { ok: false, loi: 'dong' };
-  if (ten.length < 2 || !tel || (mail && !laMail(mail)) || [1, 2, 3, 4, 5].indexOf(seats) < 0) return { ok: false, loi: 'sai' };
+  if (ten.length < 2 || !tel || !laMail(mail) || Math.floor(seats) !== seats || seats < 1 || seats > 50) return { ok: false, loi: 'sai' };
   dong('Workshop').forEach(function (r) { if (String(r[9]) === String(d.workshop_id) && r[2] !== 'Đã hủy') giu += Number(r[7]); });
   if (giu + seats > w.cho) return { ok: false, loi: 'cho', con: Math.max(0, w.cho - giu) };
-  var buoi = Utilities.formatDate(new Date(w.at), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM/yyyy') + ', ' + w.vi;
+  var buoi = w.at.indexOf('9999') === 0 ? w.vi + ' (gửi lịch qua email)' : Utilities.formatDate(new Date(w.at), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM/yyyy') + ', ' + w.vi;
   ghi('Workshop', [new Date(), d.code, 'Mới', buoi, ten, tel, mail, seats, seats * w.price, String(d.workshop_id)]);
-  bao('Giữ ' + seats + ' chỗ workshop ' + d.code, buoi + '\n' + ten + ', ' + tel);
+  bao('Giữ ' + seats + ' chỗ workshop ' + d.code, buoi + '\n' + ten + ', ' + tel + ', ' + mail + '\nNhớ gửi email xác nhận cho khách: ngày giờ, địa điểm, chủ đề, hoạt động.');
   return { ok: true };
 }
 
@@ -84,7 +84,9 @@ function baoGia(d) {
   var M = duLieu(), pack = lay(M.packs, d.pack), qty = Number(d.qty), q = [chu(d.company, 160), chu(d.contact, 120), sdt(d.phone), chu(d.email, 160)];
   if (daCo('Báo giá', d.code)) return { ok: true };
   if (!pack || Math.floor(qty) !== qty || qty < M.moq || qty > 5000 || !q[0] || !q[1] || !q[2] || !laMail(q[3])) return { ok: false, loi: 'sai' };
-  var dip = (lay(M.kinds, d.kind) || M.kinds.other)[0], ngay = /^\d{4}-\d\d-\d\d$/.test(d.needed_by) ? d.needed_by : '';
+  var dip = (lay(M.kinds, d.kind) || M.kinds.other)[0], ngay = chu(d.needed_by, 10), som = homNay(M.lead || 14), xa = homNay(365);
+  if (ngay && (!/^\d{4}-\d\d-\d\d$/.test(ngay) || ngay < som || ngay > xa)) return { ok: false, loi: 'sai' };
+  ngay = ngay.split('-').reverse().join('/');
   ghi('Báo giá', [new Date(), d.code, 'Mới'].concat(q, [dip, pack.vi, qty, qty * pack.price, ngay, chu(d.message, 2000)]));
   bao('Yêu cầu báo giá ' + d.code + ', ' + qty + ' set', q.join('\n') + '\n' + dip + ', hộp ' + pack.vi + '\n' + chu(d.message, 2000));
   return { ok: true };
@@ -128,6 +130,7 @@ function ghi(ten, r) { trang(ten).appendRow(r.map(function (v) { return typeof v
 function bao(tieuDe, noiDung) {
   try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '[Mảnh] ' + tieuDe, noiDung + '\n\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl()); } catch (err) { console.warn(err); } // hết lượt email thì đơn vẫn được ghi
 }
+function homNay(them) { return new Date(Date.now() + 7 * 3600e3 + them * 86400e3).toISOString().slice(0, 10); }
 function lay(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }
 function chu(v, max) { return (typeof v === 'string' ? v : '').trim().slice(0, max); }
 function sdt(v) { var p = String(v || '').replace(/[\s.()-]/g, ''); return /^0\d{9}$/.test(p) ? p : ''; }

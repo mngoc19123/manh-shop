@@ -110,3 +110,51 @@ if (rec && navigator.mediaDevices && window.MediaRecorder) {
 }
 
 for (const b of $$('[data-confirm]')) b.addEventListener('click', e => { if (!confirm(b.dataset.confirm)) e.preventDefault(); });
+
+// Ngày nhận quà: bấm là mở lịch, không gõ tay; giới hạn tính theo hôm nay (bản tĩnh được xuất từ trước)
+for (const i of $$('input[data-lead]')) {
+  const day = n => new Date(Date.now() + 7 * 3600e3 + n * 86400e3).toISOString().slice(0, 10), open = () => { try { i.showPicker(); } catch { } };
+  i.min = day(+i.dataset.lead); i.max = day(365);
+  if (!i.showPicker) continue;
+  i.addEventListener('click', open);
+  i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) { e.preventDefault(); open(); } else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); i.value = ''; } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) e.preventDefault(); });
+}
+
+// Đọc mã QR từ ảnh ngay trên máy khách, ảnh không gửi đi đâu. Thư viện jsQR (Apache 2.0) chỉ tải khi cần
+const qr = document.querySelector('[data-qr]');
+if (qr) {
+  const base = document.querySelector('script[src*="js/site.js"]').src, input = qr.querySelector('input'), out = qr.querySelector('[role=status]'), form = document.querySelector('#ma').form;
+  const lib = () => window.jsQR ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL('jsqr.js', base); s.onload = ok; s.onerror = no; document.head.append(s); });
+  const scan = async file => {
+    if (!file) return;
+    out.className = 'hint'; out.textContent = qr.dataset.doc;
+    const fail = text => { out.className = 'err'; out.textContent = text; };
+    try {
+      await lib();
+      const pic = await createImageBitmap(file), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+      let hit;
+      for (const size of [1000, 1800, 500]) { // ảnh chụp to nhỏ khác nhau nên thử vài cỡ
+        const k = Math.min(1, size / Math.max(pic.width, pic.height)), m = 20;
+        c.width = Math.round(pic.width * k) + 2 * m; c.height = Math.round(pic.height * k) + 2 * m;
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(pic, m, m, c.width - 2 * m, c.height - 2 * m);
+        hit = window.jsQR(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+        if (hit) break;
+      }
+      if (!hit) return fail(qr.dataset.hong);
+      const text = hit.data.trim(), code = /nguon-goc\/([\w%-]+)/.exec(text)?.[1] || (/^[\w-]{3,30}$/.test(text) ? text : '');
+      if (!code) return fail(qr.dataset.la);
+      out.textContent = ''; form.elements.ma.value = decodeURIComponent(code).toUpperCase(); form.requestSubmit();
+    } catch { fail(qr.dataset.hong); }
+  };
+  input.addEventListener('change', () => { scan(input.files[0]); input.value = ''; });
+  for (const n of ['dragover', 'dragleave', 'drop']) qr.addEventListener(n, e => { e.preventDefault(); qr.classList.toggle('keo', n === 'dragover'); if (n === 'drop') scan(e.dataTransfer.files[0]); });
+}
+
+// Trang NFC: điện thoại áp vào thẻ, lời nhắn ví dụ mở ra
+const tap = document.querySelector('[data-cham]');
+if (tap) tap.addEventListener('click', () => {
+  const box = document.querySelector('[data-nfc]'), wait = box.querySelector('.may-cho'), letter = box.querySelector('.may-thu');
+  wait.hidden = false; letter.hidden = true; box.classList.remove('cham'); void box.offsetWidth; box.classList.add('cham'); tap.disabled = true;
+  if (innerWidth < 860) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(() => { wait.hidden = true; letter.hidden = false; navigator.vibrate?.(60); tap.disabled = false; tap.textContent = tap.dataset.lai; }, 1300);
+});

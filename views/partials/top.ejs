@@ -22,14 +22,14 @@
 </head>
 <body class="<%= bodyClass %>">
 <a class="skip" href="#noi-dung"><%= t('Tới nội dung chính', 'Skip to content') %></a>
-<% const NAV = [['/cua-hang', t('Cửa hàng', 'Shop')], ['/truyen', t('Sáu truyện', 'Six tales')], ['/qua-doanh-nghiep', t('Quà doanh nghiệp', 'Corporate gifts')], ['/workshop', 'Workshop'], ['/nguon-goc', t('Nguồn gốc', 'Origin')]]; %>
+<% const NAV = [['/cua-hang', t('Cửa hàng', 'Shop')], ['/truyen', t('Mảnh truyện', 'Tales')], ['/qua-doanh-nghiep', t('Quà doanh nghiệp', 'Corporate gifts')], ['/workshop', 'Workshop'], ['/nguon-goc', t('Nguồn gốc', 'Origin')]]; %>
 <header class="site-head">
   <a class="logo" href="<%= u('/') %>" aria-label="<%= t('Mảnh, trang chủ', 'Mảnh, home') %>"><img src="/logo.svg?v=<%= version %>" width="148" height="54" alt=""></a>
   <nav class="nav-wide" aria-label="<%= t('Chính', 'Main') %>"><% for (const [h, n] of NAV) { %><a href="<%= u(h) %>"<% if (here.startsWith(h)) { %> aria-current="page"<% } %>><%= n %></a><% } %></nav>
   <div class="head-tools">
     <a class="lang" href="<%= alt %>" lang="<%= lang === 'vi' ? 'en' : 'vi' %>"><%= lang === 'vi' ? 'English' : 'Tiếng Việt' %></a>
     <a class="cart-link" href="<%= u('/gio-hang') %>"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="cart-word"><%= t('Giỏ', 'Cart') %></span> <b data-cart-count><%= cartCount %></b></a>
-    <details class="menu"><summary><%= t('Menu', 'Menu') %></summary><nav aria-label="<%= t('Trên điện thoại', 'Mobile') %>"><% for (const [h, n] of NAV) { %><a href="<%= u(h) %>"><%= n %></a><% } %><a href="<%= u('/ve-manh') %>"><%= t('Về Mảnh', 'About') %></a><a href="<%= u('/don-hang') %>"><%= t('Tra cứu đơn', 'Track an order') %></a><a href="<%= alt %>"><%= lang === 'vi' ? 'English' : 'Tiếng Việt' %></a></nav></details>
+    <details class="menu"><summary><%= t('Menu', 'Menu') %></summary><nav aria-label="<%= t('Trên điện thoại', 'Mobile') %>"><% for (const [h, n] of NAV) { %><a href="<%= u(h) %>"><%= n %></a><% } %><a href="<%= u('/cham-nfc') %>"><%= t('Chạm NFC', 'Tap NFC') %></a><a href="<%= u('/ve-manh') %>"><%= t('Về Mảnh', 'About') %></a><a href="#lien-he"><%= t('Liên hệ', 'Contact') %></a><a href="<%= u('/don-hang') %>"><%= t('Tra cứu đơn', 'Track an order') %></a><a href="<%= alt %>"><%= lang === 'vi' ? 'English' : 'Tiếng Việt' %></a></nav></details>
   </div>
 </header>
 <main id="noi-dung">

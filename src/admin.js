@@ -1,7 +1,7 @@
 import rateLimit from 'express-rate-limit';
 import QRCode from 'qrcode';
 import { TALES } from './tales.js';
-import { now, str, int, sign, safeEq, cookies, slugify, fromVN, toVN, randCode, hashPin, upload, saveMedia, sendCsv, fmtDate, ORDER_STATUS, QUOTE_STATUS, SIGNUP_STATUS, KINDS, PACKS } from './util.js';
+import { now, str, int, sign, safeEq, cookies, slugify, fromVN, toVN, randCode, hashPin, upload, saveMedia, sendCsv, fmtDate, ORDER_STATUS, QUOTE_STATUS, SIGNUP_STATUS, KINDS, PACKS, NO_DATE } from './util.js';
 
 const password = () => process.env.ADMIN_PASSWORD || (process.env.NODE_ENV === 'production' ? '' : 'manh-demo');
 const token = exp => exp + '.' + sign(`admin${exp}${password()}`);
@@ -35,10 +35,11 @@ const RES = {
   workshop: {
     table: 'workshops', title: 'Workshop', one: 'buổi workshop', order: 'starts_at DESC', view: () => '/workshop',
     cols: [['Tên', r => r.title_vi], ['Thời gian', r => fmtDate(r.starts_at)], ['Đã đăng ký', r => `${r.booked}/${r.capacity}`], ['Hiện', r => r.active ? 'Có' : 'Ẩn']],
-    fields: [['title_vi', 'Tên tiếng Việt', 'text', { req: 1 }], ['title_en', 'Tên tiếng Anh', 'text'], ['starts_at', 'Bắt đầu', 'datetime', { req: 1, hint: 'Giờ Việt Nam.' }], ['place', 'Địa điểm', 'text', { req: 1 }], ['price', 'Giá một người (đồng)', 'number', { def: 150000 }], ['capacity', 'Số chỗ', 'number', { def: 15 }], ['desc_vi', 'Mô tả tiếng Việt', 'area'], ['desc_en', 'Mô tả tiếng Anh', 'area'], ['active', 'Mở đăng ký', 'check', { def: 1 }]]
+    fields: [['title_vi', 'Tên tiếng Việt', 'text', { req: 1 }], ['title_en', 'Tên tiếng Anh', 'text'], ['starts_at', 'Bắt đầu', 'datetime', { hint: 'Giờ Việt Nam. Để trống nếu chưa chốt: web sẽ ghi lịch gửi qua email.' }], ['place', 'Địa điểm', 'text', { req: 1 }], ['price', 'Giá một người (đồng)', 'number', { def: 150000 }], ['capacity', 'Số chỗ', 'number', { def: 50 }], ['desc_vi', 'Mô tả tiếng Việt', 'area'], ['desc_en', 'Mô tả tiếng Anh', 'area'], ['active', 'Mở đăng ký', 'check', { def: 1 }]],
+    before: r => { r.starts_at ||= NO_DATE; }
   }
 };
-const SETTINGS = [['shop_open', 'Mở nhận đơn', 'check', { hint: 'Tắt thì khách vẫn xem được web nhưng chưa đặt hàng được.' }], ['ship_fee', 'Phí giao hàng (đồng)', 'number'], ['free_ship', 'Miễn phí giao từ (đồng)', 'number', { hint: 'Nhập 0 nếu không áp dụng.' }], ['email', 'Email', 'text'], ['phone', 'Số điện thoại', 'text'], ['address', 'Địa chỉ', 'text'], ['business', 'Thông tin đăng ký kinh doanh', 'text', { hint: 'Tên hộ kinh doanh hoặc công ty, mã số thuế.' }], ['facebook', 'Link Facebook', 'text'], ['instagram', 'Link Instagram', 'text'], ['tiktok', 'Link TikTok', 'text'], ['shopee', 'Link Shopee', 'text'], ['tiktokshop', 'Link TikTok Shop', 'text']];
+const SETTINGS = [['shop_open', 'Mở nhận đơn', 'check', { hint: 'Tắt thì khách vẫn xem được web nhưng chưa đặt hàng được.' }], ['ship_fee', 'Phí giao hàng (đồng)', 'number'], ['free_ship', 'Miễn phí giao từ (đồng)', 'number', { hint: 'Nhập 0 nếu không áp dụng.' }], ['email', 'Email', 'text'], ['phone', 'Số điện thoại', 'text'], ['address', 'Địa chỉ', 'text'], ['workshop_map', 'Link bản đồ nơi làm workshop', 'text'], ['business', 'Thông tin đăng ký kinh doanh', 'text', { hint: 'Tên hộ kinh doanh hoặc công ty, mã số thuế.' }], ['facebook', 'Link Facebook', 'text'], ['instagram', 'Link Instagram', 'text'], ['tiktok', 'Link TikTok', 'text'], ['shopee', 'Link Shopee', 'text'], ['tiktokshop', 'Link TikTok Shop', 'text']];
 
 export function adminRoutes(app, db) {
   const A = '/quan-tri';
@@ -131,7 +132,7 @@ export function adminRoutes(app, db) {
   app.post(A + '/cai-dat', async (req, res) => {
     for (const [name, , type] of SETTINGS) {
       let v = type === 'check' ? (req.body[name] ? '1' : '0') : type === 'number' ? String(int(req.body[name], 0, 1e8)) : str(req.body[name], 300);
-      if (['facebook', 'instagram', 'tiktok', 'shopee', 'tiktokshop'].includes(name) && v && !/^https:\/\//.test(v)) v = 'https://' + v.replace(/^\w+:(\/\/)?/, '');
+      if (['facebook', 'instagram', 'tiktok', 'shopee', 'tiktokshop', 'workshop_map'].includes(name) && v && !/^https:\/\//.test(v)) v = 'https://' + v.replace(/^\w+:(\/\/)?/, '');
       await db.run('UPDATE settings SET value=? WHERE name=?', [v, name]);
     }
     res.redirect(303, A + '/cai-dat?ok=1');

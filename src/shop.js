@@ -1,7 +1,7 @@
 import rateLimit from 'express-rate-limit';
 import { TALES, tale } from './tales.js';
 import { writeCart } from './app.js';
-import { now, str, int, phone, email, orderCode, sign, safeEq, buyable, productState, PACKS, KINDS, MOQ } from './util.js';
+import { now, str, int, phone, email, orderCode, sign, safeEq, buyable, productState, PACKS, KINDS, MOQ, LEAD, okDay } from './util.js';
 
 const MAX_QTY = 10;
 const limit = (max, minutes = 10) => rateLimit({ windowMs: minutes * 60e3, limit: max, standardHeaders: true, legacyHeaders: false, message: 'Bạn thao tác hơi nhanh. Vui lòng thử lại sau vài phút. / Too many requests, please try again in a few minutes.' });
@@ -44,7 +44,7 @@ export function shopRoutes(app, db) {
     res.render('product', { title: res.locals.L(p, 'name'), desc: res.locals.L(p, 'desc'), image: res.locals.img(p), p, more, MAX_QTY });
   });
 
-  app.get('/truyen', (req, res) => res.render('tales', { title: res.locals.t('Sáu truyện', 'Six tales'), desc: res.locals.t('Mỗi bộ sưu tập của Mảnh bắt đầu từ một truyện cổ.', 'Every Mảnh collection starts from one folk tale.') }));
+  app.get('/truyen', (req, res) => res.render('tales', { title: res.locals.t('Mảnh truyện', 'Tales'), desc: res.locals.t('Mỗi bộ sưu tập của Mảnh bắt đầu từ một truyện cổ.', 'Every Mảnh collection starts from one folk tale.') }));
   app.get('/truyen/:slug', async (req, res, next) => {
     const x = tale(req.params.slug);
     if (!x) return next();
@@ -128,11 +128,12 @@ export function shopRoutes(app, db) {
   app.get('/qua-doanh-nghiep', (req, res) => b2b(res));
   app.post('/qua-doanh-nghiep', limit(8), async (req, res) => {
     const { t } = res.locals, b = req.body, errors = {}, qty = Number(b.qty);
-    const q = { company: str(b.company, 160), contact: str(b.contact, 120), phone: phone(b.phone), email: email(b.email), kind: Object.hasOwn(KINDS, b.kind) ? b.kind : 'other', pack: Object.hasOwn(PACKS, b.pack) ? b.pack : 'chuan', needed_by: /^\d{4}-\d\d-\d\d$/.test(b.needed_by) ? b.needed_by : null, message: str(b.message, 2000) };
+    const q = { company: str(b.company, 160), contact: str(b.contact, 120), phone: phone(b.phone), email: email(b.email), kind: Object.hasOwn(KINDS, b.kind) ? b.kind : 'other', pack: Object.hasOwn(PACKS, b.pack) ? b.pack : 'chuan', needed_by: str(b.needed_by, 20) || null, message: str(b.message, 2000) };
     if (!q.company) errors.company = t('Nhập tên công ty, câu lạc bộ hoặc tổ chức.', 'Enter your company, club or organisation.');
     if (!q.contact) errors.contact = t('Nhập tên người liên hệ.', 'Enter a contact name.');
     if (!q.phone) errors.phone = t('Nhập số điện thoại Việt Nam 10 số.', 'Enter a 10-digit Vietnamese phone number.');
     if (!q.email) errors.email = t('Nhập email để nhận báo giá.', 'Enter an email so we can send the quote.');
+    if (q.needed_by && !okDay(q.needed_by)) errors.needed_by = t(`Chọn ngày cách hôm nay từ ${LEAD} ngày đến 1 năm.`, `Choose a date between ${LEAD} days and 1 year from today.`);
     if (!Number.isInteger(qty) || qty < MOQ || qty > 5000) errors.qty = t(`Nhập số lượng từ ${MOQ} đến 5.000 set.`, `Enter a quantity from ${MOQ} to 5,000 sets.`);
     if (Object.keys(errors).length) { res.status(422); return b2b(res, { errors, old: b }); }
     const row = { code: orderCode('B'), ...q, qty, estimate: qty * PACKS[q.pack].price, status: 'new', created_at: now() };
@@ -145,11 +146,12 @@ export function shopRoutes(app, db) {
   app.get('/workshop', (req, res) => workshops(res));
   app.post('/workshop', limit(10), async (req, res) => {
     const { t } = res.locals, b = req.body, errors = {}, w = await db.get('SELECT * FROM workshops WHERE id=? AND active=1 AND starts_at>?', [int(b.workshop_id, 0, 2e9), now()]);
-    const s = { name: str(b.name, 120), phone: phone(b.phone), email: str(b.email, 160), seats: int(b.seats, 1, 5) };
+    const s = { name: str(b.name, 120), phone: phone(b.phone), email: email(b.email), seats: Number(b.seats) }, left = w ? w.capacity - w.booked : 0;
     if (!w) errors.form = t('Buổi này không còn nhận đăng ký.', 'This session is no longer open.');
     if (s.name.length < 2) errors.name = t('Nhập tên của bạn.', 'Enter your name.');
     if (!s.phone) errors.phone = t('Nhập số điện thoại Việt Nam 10 số.', 'Enter a 10-digit Vietnamese phone number.');
-    if (s.email && !email(s.email)) errors.email = t('Email chưa đúng dạng ten@example.com.', 'Use the format name@example.com.');
+    if (!s.email) errors.email = t('Nhập email để nhận lịch và xác nhận giữ chỗ.', 'Enter an email so we can send the schedule and confirmation.');
+    if (w && (!Number.isInteger(s.seats) || s.seats < 1 || s.seats > left)) errors.seats = left > 0 ? t(`Nhập số chỗ từ 1 đến ${left}.`, `Enter between 1 and ${left} seats.`) : t('Buổi này đã hết chỗ.', 'This session is full.');
     if (!Object.keys(errors).length) {
       const ok = await db.tx(async q => {
         const r = await q.run('UPDATE workshops SET booked=booked+? WHERE id=? AND booked+?<=capacity', [s.seats, w.id, s.seats]);
@@ -177,12 +179,14 @@ export function shopRoutes(app, db) {
     res.render('origin', { title: res.locals.t('Nguồn gốc ', 'Origin ') + o.code, o, p, noindex: Boolean(o.is_sample) });
   });
 
+  app.get('/cham-nfc', (req, res) => res.render('nfc', { title: res.locals.t('Chạm NFC', 'Tap the NFC tag'), desc: res.locals.t('Chạm điện thoại vào món đồ để mở lời nhắn của hai người.', 'Tap a phone on the piece to open a message between two people.') }));
+
   app.get('/ve-manh', (req, res) => res.render('about', { title: res.locals.t('Về Mảnh', 'About Mảnh'), desc: res.locals.t('Mảnh ghép vải vụn, người may và truyện cổ.', 'Mảnh joins offcuts, makers and folk tales.') }));
   app.get('/chinh-sach', (req, res) => res.render('policy', { title: res.locals.t('Giao hàng, đổi trả, bảo mật', 'Delivery, returns, privacy') }));
 
   app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /quan-tri\nDisallow: /k/\nDisallow: /don-hang/\nSitemap: ${res.locals.base}/sitemap.xml\n`));
   app.get('/sitemap.xml', async (req, res) => {
-    const urls = ['/', '/cua-hang', '/truyen', '/qua-doanh-nghiep', '/workshop', '/nguon-goc', '/ve-manh', '/chinh-sach', ...TALES.map(x => '/truyen/' + x.slug), ...(await products()).map(p => '/san-pham/' + p.slug)];
+    const urls = ['/', '/cua-hang', '/truyen', '/qua-doanh-nghiep', '/workshop', '/nguon-goc', '/cham-nfc', '/ve-manh', '/chinh-sach', ...TALES.map(x => '/truyen/' + x.slug), ...(await products()).map(p => '/san-pham/' + p.slug)];
     res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.flatMap(p => [p, '/en' + (p === '/' ? '' : p)]).map(p => `<url><loc>${res.locals.base}${p}</loc></url>`).join('')}</urlset>`);
   });
 }

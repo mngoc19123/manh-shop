@@ -1,5 +1,5 @@
 // Dữ liệu mẫu, chỉ nạp một lần khi cơ sở dữ liệu còn trống. Sau đó sửa trong trang quản trị.
-import { now, hashPin, slugify } from './util.js';
+import { now, hashPin, slugify, NO_DATE } from './util.js';
 
 const MAT = ['Thân canvas mộc, mảnh trang trí từ vải vụn thu lại. Hoa văn vải mỗi món có thể khác ảnh đôi chút.', 'Plain canvas body with panels cut from recovered offcuts. The fabric on yours may differ slightly from the picture.'];
 // truyện, hình, tên Việt, tên Anh, giá, kích thước, mô tả Việt, mô tả Anh, tùy chọn
@@ -29,8 +29,28 @@ const P = [
   ['chu-cuoi', 'sticker', 'Bộ sticker vải Gốc Đa', 'Banyan fabric stickers', 59000, '4 miếng, khoảng 6 cm', 'Bốn sticker vải có keo sau lưng, dán laptop, sổ hoặc bình nước.', 'Four adhesive fabric stickers for laptops, notebooks or bottles.', {}]
 ];
 
+const CONTACT = { email: 'manhofficial.ftuhcmc@gmail.com', phone: '0815619796', facebook: 'https://www.facebook.com/profile.php?id=61597328580333', workshop_map: 'https://share.google/EPP9NKCfyOW73QoKd' };
+const SEWING = {
+  title_vi: 'Tự tay may một Mảnh', title_en: 'Sew a Mảnh of your own', desc_vi: 'Chọn vải, cắt theo rập có sẵn, khâu tay và mang về món đồ của riêng bạn. Không cần biết may trước.', desc_en: 'Pick your scraps, cut from a template, hand-stitch and take your own piece home. No sewing experience needed.',
+  starts_at: NO_DATE, place: 'Tầng thượng tòa A, Trường Đại học Ngoại thương cơ sở TP.HCM, 15 đường D5, phường Thạnh Mỹ Tây', price: 150000, capacity: 50, active: 1
+};
+
+// Cơ sở dữ liệu tạo từ trước: điền liên hệ còn trống, thay buổi workshop mẫu. Chạy một lần.
+async function upgrade(db) {
+  if (await db.get("SELECT name FROM settings WHERE name='workshop_map'")) return;
+  await db.tx(async q => {
+    for (const [name, value] of Object.entries(CONTACT)) {
+      const r = await q.get('SELECT value FROM settings WHERE name=?', [name]);
+      if (!r) await q.run('INSERT INTO settings (name, value) VALUES (?, ?)', [name, value]);
+      else if (!r.value) await q.run('UPDATE settings SET value=? WHERE name=?', [value, name]);
+    }
+    const old = await q.get("SELECT id FROM workshops WHERE active=1 AND title_vi LIKE '%(buổi mẫu)%'");
+    if (old) { await q.run('UPDATE workshops SET active=0 WHERE id=?', [old.id]); await q.insert('workshops', { ...SEWING, created_at: now() }); }
+  });
+}
+
 export async function seed(db, demo) {
-  if (await db.get("SELECT name FROM settings WHERE name='seeded'")) return;
+  if (await db.get("SELECT name FROM settings WHERE name='seeded'")) return upgrade(db);
   const t = now(), day = 86400e3, plus = d => new Date(Date.now() + d * day).toISOString();
   await db.tx(async q => {
     const ids = {};
@@ -49,10 +69,10 @@ export async function seed(db, demo) {
       is_sample: 1, active: 1, created_at: t
     });
     if (demo) {
-      await q.insert('workshops', { title_vi: 'Tự may móc khóa từ vải vụn (buổi mẫu)', title_en: 'Sew your own keychain (sample session)', desc_vi: 'Chọn vải, cắt theo rập có sẵn, khâu tay và mang về một chiếc móc khóa. Không cần biết may trước.', desc_en: 'Pick your scraps, cut from a template, hand-stitch and take home a keychain. No sewing experience needed.', starts_at: plus(13).slice(0, 10) + 'T02:00:00.000Z', place: 'TP.HCM, địa điểm sẽ báo sau', price: 150000, capacity: 15, active: 1, created_at: t });
+      await q.insert('workshops', { ...SEWING, created_at: t });
       await q.insert('tags', { code: 'demo-vang-anh-2026', origin_id: origin, pin: 'VANGANH2', pin_hash: hashPin('VANGANH2'), created_at: t });
     }
-    const set = { seeded: t, shop_open: demo ? '1' : '0', ship_fee: '25000', free_ship: '0', email: '', phone: '', address: '', facebook: '', instagram: '', tiktok: '', shopee: '', tiktokshop: '', business: '' };
+    const set = { seeded: t, shop_open: demo ? '1' : '0', ship_fee: '25000', free_ship: '0', address: '', ...CONTACT, instagram: '', tiktok: '', shopee: '', tiktokshop: '', business: '' };
     for (const [name, value] of Object.entries(set)) await q.run('INSERT INTO settings (name, value) VALUES (?, ?)', [name, value]);
   });
 }

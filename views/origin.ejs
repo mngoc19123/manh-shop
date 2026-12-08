@@ -2,7 +2,7 @@
 <% const pics = (o.images || '').split(',').filter(Boolean); %>
 <article class="wrap origin"><div class="origin-head">
 <% if (o.is_sample) { %><p class="note"><b><%= t('Trang minh họa.', 'Example page.') %></b> <%= t('Nội dung dưới đây chỉ để bạn hình dung, không phải hồ sơ của một món thật.', 'The content below shows the format. It is not the record of a real item.') %></p><% } %>
-<p class="crumb"><%= t('Mã', 'Code') %> <%= o.code %><%= o.batch ? ' · ' + o.batch : '' %></p><h1><%= p ? L(p, 'name') : t('Nguồn gốc món này', 'Where this came from') %></h1>
+<p class="crumb"><%= t('Mã', 'Code') %> <%= o.code %><%= o.batch ? ' · ' + o.batch : '' %></p><h1><% if (p) { %><%- ten(p) %><% } else { %><%= t('Nguồn gốc món này', 'Where this came from') %><% } %></h1>
 </div>
 <div class="origin-side"><% if (pics.length) { %><div class="origin-pics"><% for (const i of pics) { %><img src="/media/<%= i %>" width="800" height="600" alt="" loading="lazy"><% } %></div><% } else if (p) { %><%- tranh(img(p), { cls: 'origin-art', eager: true }) %><% } %></div>
 <dl class="spec"><% if (L(o, 'fabric')) { %><div class="panel"><dt><%= t('Vải', 'Fabric') %></dt><dd><%= L(o, 'fabric') %></dd></div><% } %><% if (o.source) { %><div class="panel"><dt><%= t('Thu từ', 'Recovered from') %></dt><dd><%= o.source %></dd></div><% } %><% if (o.maker) { %><div class="panel"><dt><%= t('Người may', 'Sewn by') %></dt><dd><%= o.maker %><%= o.maker_group ? ', ' + o.maker_group : '' %></dd></div><% } %><% if (o.made_at) { %><div class="panel"><dt><%= t('Hoàn thành', 'Finished') %></dt><dd><%= date(o.made_at, false) %></dd></div><% } %></dl>

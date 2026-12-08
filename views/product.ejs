@@ -6,7 +6,7 @@
     <% if (!real) { %><p class="hint"><%= t('Hình minh họa, ảnh thật sẽ được cập nhật.', 'Illustration. Product photos are coming.') %></p><% } %></div>
   <div class="panel buy">
     <a class="crumb" href="<%= u('/truyen/' + p.tale) %>"><%= x[lang] %></a>
-    <h1><%= L(p, 'name') %></h1>
+    <h1><%- ten(p) %></h1>
     <p class="price"><%= vnd(p.price) %><% if (p.twin) { %> <small><%= t('cho cả cặp', 'for the pair') %></small><% } %></p>
     <p><%= L(p, 'desc') %></p>
     <% if (st === 'preorder' || st === 'soon') { %><div class="note"><b><%= st === 'soon' ? t('Mở đặt trước lúc ', 'Pre-order opens ') + date(p.preorder_start) : t('Hàng đặt trước', 'Pre-order item') %></b>
@@ -21,8 +21,8 @@
     
   </div>
   <dl class="spec"><% if (p.size) { %><div class="panel"><dt><%= t('Kích thước', 'Size') %></dt><dd class="spec-big"><%= p.size %></dd></div><% } %><% if (L(p, 'material')) { %><div class="panel"><dt><%= t('Chất liệu', 'Material') %></dt><dd><%= L(p, 'material') %></dd></div><% } %>
-    <div class="panel"><dt><%= t('Đi kèm', 'Comes with') %></dt><dd><%= p.twin ? t('Thẻ câu chuyện có mã QR, thẻ NFC trong vải và mã bí mật để viết lời nhắn.', 'A story card with QR code, an NFC tag in the cloth and a secret code for writing your message.') : t('Thẻ câu chuyện có mã QR nguồn gốc.', 'A story card with an origin QR code.') %></dd></div></dl>
-  <a class="tale-link" href="<%= u('/truyen/' + x.slug) %>"><%- tranh(`/art/tale-${x.slug}.webp`) %><span class="inset"><b><%= x[lang] %></b><%= x['story_' + lang][2] %></span><%- include('partials/arrow') %></a>
+    <div class="panel"><dt><%= t('Đi kèm', 'Comes with') %></dt><dd><%= p.twin ? t('Thẻ câu chuyện có mã QR, thẻ NFC trong vải và mã bí mật để viết lời nhắn.', 'A story card with QR code, an NFC tag in the cloth and a secret code for writing your message.') : t('Thẻ câu chuyện có mã QR nguồn gốc.', 'A story card with an origin QR code.') %><% if (p.twin) { %> <a href="<%= u('/cham-nfc') %>"><%= t('Xem cách chạm NFC', 'See how NFC works') %></a><% } %></dd></div></dl>
+  <a class="tale-link" href="<%= u('/truyen/' + x.slug) %>"><%- tranh(`/art/tale-${x.slug}.webp`) %><span class="inset"><b><%= x[lang] %></b><%- dich(x) %><%= x['story_' + lang][2] %></span><%- include('partials/arrow') %></a>
 </article>
 <% if (more.length) { %><section class="wrap pad"><h2><%= t('Cùng truyện này', 'From the same tale') %></h2><ul class="cards"><% for (const m of more) { %><%- include('partials/card', { p: m }) %><% } %></ul></section><% } %>
 <%- include('partials/bottom') %>

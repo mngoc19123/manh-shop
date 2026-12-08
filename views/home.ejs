@@ -3,7 +3,7 @@
 <section class="hero">
   <div class="hero-pic"><% const heroAlt = t('Tranh vải chắp: hai người mặc áo dài và áo ngũ thân cùng nâng một dải thổ cẩm, phía sau là Tháp Rùa, Chùa Một Cột và chùa Thiên Mụ', 'Patchwork picture: two people in traditional dress hold one long brocade strip, with Turtle Tower, the One Pillar Pagoda and Thiên Mụ Pagoda behind them'); %><%- tranh('/art/hero.webp', { cls: 'hero-w', alt: heroAlt }) %><%- tranh('/art/hero-m.webp', { cls: 'hero-n', alt: heroAlt }) %></div>
   <%- tranh('/art/roi-bong.webp', { cls: 'hoa hoa-bong hoa-hero' }) %>
-  <a class="stamp" href="#sau-truyen" aria-label="<%= t('Xuống phần sáu truyện', 'Jump to the six tales') %>"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="stamp" href="#sau-truyen" aria-label="<%= t('Xuống phần Mảnh truyện', 'Jump to the tales') %>"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <div class="hero-low">
     <div class="hero-text">
       <h1 class="step"><%= t('Một mảnh của mình,', 'A little piece of me,') %> <span><%= t('theo bạn muôn nơi', 'wherever life takes you') %></span></h1>
@@ -18,7 +18,7 @@
   <m-tranh class="dai-vang" style="--R:3.2143" aria-hidden="true"><m-khung><m-lop class="k-dai" style="left:0;top:0;width:100%;height:100%"><img src="/art/lua-vang.webp" alt="" loading="lazy"></m-lop></m-khung></m-tranh>
   <div class="wrap head-row"><h2 class="step"><%= t('Mỗi món', 'Every piece') %> <span><%= t('một truyện cổ', 'starts with a tale') %></span></h2>
     <div class="deck-nav" hidden data-deck-nav><button type="button" data-go="-1" aria-label="<%= t('Truyện trước', 'Previous tale') %>"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-go="1" aria-label="<%= t('Truyện sau', 'Next tale') %>"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-  <ul class="deck" data-deck><% for (const x of TALES) { %><li style="--bg:<%= x.bg %>;--ink:<%= x.ink %>"><a href="<%= u('/truyen/' + x.slug) %>"><%- tranh(`/art/tale-${x.slug}.webp`) %><b><%= x[lang] %></b><span><%= L(x, 'line') %></span><%- include('partials/arrow') %></a></li><% } %></ul>
+  <ul class="deck" data-deck><% for (const x of TALES) { %><li style="--bg:<%= x.bg %>;--ink:<%= x.ink %>"><a href="<%= u('/truyen/' + x.slug) %>"><%- tranh(`/art/tale-${x.slug}.webp`) %><b><%= x[lang] %></b><%- dich(x) %><span><%= L(x, 'line') %></span><%- include('partials/arrow') %></a></li><% } %></ul>
 </section>
 
 <% if (open.length) { %>
@@ -35,15 +35,15 @@
   <div class="twin-text"><h2 class="step"><%= t('Một dải vải,', 'One strip,') %> <span><%= t('hai người giữ', 'two keepers') %></span></h2>
     <p><%= t('Twin set là hai món cắt từ cùng một dải vải. Bạn giữ một, người kia giữ một. Đặt cạnh nhau, hoa văn lại liền.', 'A twin set is two pieces cut from the same strip of cloth. You keep one, they keep the other. Side by side, the pattern meets again.') %></p>
     <p><%= t('Trong lớp vải có thẻ NFC nhỏ. Chạm điện thoại vào là mở ra trang riêng của hai người: lời nhắn, ảnh, một đoạn ghi âm.', 'A small NFC tag sits inside the cloth. Tap a phone and a page for just the two of you opens: a note, a photo, a voice recording.') %></p>
-    <a class="btn" href="<%= u('/cua-hang?loai=twin') %>"><%= t('Xem các twin set', 'See twin sets') %></a></div>
+    <a class="btn" href="<%= u('/cua-hang?loai=twin') %>"><%= t('Xem các twin set', 'See twin sets') %></a> <a class="more" href="<%= u('/cham-nfc') %>"><%= t('Thử chạm NFC', 'Try the NFC tap') %></a></div>
   <div class="twin-show"><%- tranh('/art/roi-bong.webp', { cls: 'hoa hoa-bong' }) %><a class="twin-big" style="--bg:<%= tale(big.tale).bg %>" href="<%= u('/san-pham/' + big.slug) %>" aria-label="<%= L(big, 'name') %>"><%- tranh(img(big)) %></a>
-    <ul><% for (const p of rest) { %><li><a class="float" href="<%= u('/san-pham/' + p.slug) %>"><img src="<%= img(p) %>" width="90" height="90" alt="" loading="lazy"><span><b><%= L(p, 'name') %></b><%= vnd(p.price) %></span></a></li><% } %></ul></div>
+    <ul><% for (const p of rest) { %><li><a class="float" href="<%= u('/san-pham/' + p.slug) %>"><img src="<%= img(p) %>" width="90" height="90" alt="" loading="lazy"><span><b><%- ten(p) %></b><%= vnd(p.price) %></span></a></li><% } %></ul></div>
   <div class="split" data-split aria-hidden="true"><span></span><span></span></div>
 </section>
 <% } %>
 
 <section class="wrap picks"><div class="head-row"><h2 class="step"><%= t('Món nhỏ,', 'Small things') %> <span><%= t('dùng mỗi ngày', 'for every day') %></span></h2><a class="more" href="<%= u('/cua-hang') %>"><%= t('Xem tất cả', 'See everything') %></a></div>
-  <ul class="stagger"><% for (const p of picks) { %><li><a href="<%= u('/san-pham/' + p.slug) %>"><%- tranh(img(p)) %><span><b><%= L(p, 'name') %></b><small><%= tale(p.tale)?.[lang] %></small><strong><%= vnd(p.price) %></strong></span></a></li><% } %></ul>
+  <ul class="stagger"><% for (const p of picks) { %><li><a href="<%= u('/san-pham/' + p.slug) %>"><%- tranh(img(p)) %><span><b><%- ten(p) %></b><small><%= tale(p.tale)?.[lang] %></small><strong><%= vnd(p.price) %></strong></span></a></li><% } %></ul>
 </section>
 
 <section class="wrap pad trio">
@@ -51,6 +51,6 @@
     <p><%= t('Mỗi món có một thẻ câu chuyện in mã QR. Quét mã, bạn thấy nơi vải được thu lại, người may và cách món đồ được làm ra.', 'Every piece comes with a story card and a QR code. Scan it to see where the fabric was recovered, who sewed it and how it was made.') %></p>
     <a class="btn" href="<%= u('/nguon-goc') %>"><%= t('Kiểm tra một mã', 'Check a code') %></a></div></div>
   <a class="panel trio-item" style="--bg:#ffd9d2" href="<%= u('/qua-doanh-nghiep') %>"><%- tranh('/art/sp-qua-doanh-nghiep.webp') %><span class="trio-text"><b><%= t('Quà cho công ty, câu lạc bộ', 'Gifts for teams and clubs') %></b><%= t('Từ 50 set, tính giá ngay trên trang.', 'From 50 sets, with an instant estimate.') %></span><%- include('partials/arrow') %></a>
-  <a class="panel trio-item trio-wide" href="<%= u('/workshop') %>"><%- tranh('/art/workshop.webp') %><span class="inset"><b><%= t('Tự may một món', 'Sew one yourself') %></b><%= t('Workshop nhóm nhỏ, không cần biết may trước.', 'Small-group workshops, no experience needed.') %></span><%- include('partials/arrow') %></a>
+  <a class="panel trio-item trio-wide" href="<%= u('/workshop') %>"><%- tranh('/art/workshop.webp') %><span class="inset"><b><%= t('Tự tay may một Mảnh', 'Sew a Mảnh of your own') %></b><%= t('Workshop cho cả người chưa từng cầm kim.', 'A workshop for first-time sewers too.') %></span><%- include('partials/arrow') %></a>
 </section>
 <%- include('partials/bottom') %>

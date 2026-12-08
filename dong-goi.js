@@ -16,6 +16,8 @@ rmSync('dist/public/css/admin.css', { force: true });
 const pages = readdirSync('dist', { recursive: true }).map(String).filter(f => f.endsWith('.html'));
 if (url !== OLD) for (const f of pages) writeFileSync('dist/' + f, readFileSync('dist/' + f, 'utf8').replaceAll(OLD, url));
 
+// Mã QR in sẵn trên thẻ trỏ tới /nguon-goc/<mã>
+writeFileSync('dist/_redirects', '/nguon-goc/* /web/nguon-goc/:splat 302\n/en/nguon-goc/* /web/en/nguon-goc/:splat 302\n');
 writeFileSync('dist/404.html', `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Không tìm thấy trang | Mảnh</title>
 <link rel="icon" href="/public/favicon.svg"><link rel="stylesheet" href="/public/css/site.css"><link rel="stylesheet" href="/public/css/nen-lua.css">
 <body><main class="wrap pad center"><h1>Không tìm thấy trang này</h1><p>Đường dẫn có thể đã đổi.</p><a class="btn" href="/">Về trang chủ</a></main></body></html>

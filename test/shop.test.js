@@ -72,6 +72,9 @@ test('đặt trước đã đóng hoặc cửa hàng chưa mở thì không nh�
 
 test('báo giá B2B: tối thiểu 50 set, tính đúng giá', async () => {
   const q = { company: 'CLB Thử', contact: 'An', phone: '0901234567', email: 'an@example.com', pack: 'gon', kind: 'club' };
+  const ngay = n => new Date(Date.now() + 7 * 3600e3 + n * 86400e3).toISOString().slice(0, 10);
+  for (const needed_by of ['0004-04-23', '2027-02-31', ngay(13), ngay(366)]) assert.equal((await go('/qua-doanh-nghiep', { ...q, qty: 60, needed_by })).status, 422, needed_by);
+  assert.equal((await go('/qua-doanh-nghiep', { ...q, qty: 60, needed_by: ngay(14) })).status, 200);
   assert.equal((await go('/qua-doanh-nghiep', { ...q, qty: 49 })).status, 422);
   assert.equal((await go('/qua-doanh-nghiep', { ...q, qty: 60 })).status, 200);
   assert.equal((await db.get('SELECT estimate FROM quotes')).estimate, 60 * 180000);
@@ -79,7 +82,9 @@ test('báo giá B2B: tối thiểu 50 set, tính đúng giá', async () => {
 
 test('workshop không nhận quá số chỗ', async () => {
   const w = await db.get('SELECT * FROM workshops'); await db.update('workshops', w.id, { capacity: 3 });
-  const s = { workshop_id: w.id, name: 'Bình', phone: '0901234567', seats: 2 };
+  const s = { workshop_id: w.id, name: 'Bình', phone: '0901234567', email: 'binh@example.com', seats: 2 };
+  assert.equal((await go('/workshop', { ...s, email: '' })).status, 422);
+  assert.equal((await go('/workshop', { ...s, seats: 4 })).status, 422);
   assert.equal((await go('/workshop', s)).status, 200);
   assert.equal((await go('/workshop', s)).status, 422);
   assert.equal((await db.get('SELECT booked FROM workshops')).booked, 2);
@@ -122,4 +127,16 @@ test('quản trị: mở mọi trang, thêm và sửa sản phẩm, QR, tạo th
 
 test('chặn form gửi từ trang khác', async () => {
   assert.equal((await go('/gio-hang/them', { id: 1 }, { headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
+});
+
+test('quản trị lưu buổi workshop có ngày hoặc chưa chốt ngày', async () => {
+  await go('/quan-tri/dang-nhap', { password: 'manh-demo' });
+  const w = await db.get('SELECT * FROM workshops WHERE active=1'), url = `/quan-tri/workshop/${w.id}`;
+  const save = starts_at => { const f = new FormData(); for (const [k, v] of Object.entries({ ...w, starts_at, active: '1' })) f.append(k, v ?? ''); return go(url, f); };
+  assert.match((await go(url)).text, /name="starts_at" type="datetime-local" value=""/);
+  assert.equal((await save('2027-03-14T09:00')).status, 303);
+  assert.doesNotMatch((await go('/workshop')).text, /Lịch gửi qua email/);
+  assert.equal((await save('')).status, 303);
+  assert.match((await go('/workshop')).text, /Lịch gửi qua email/);
+  assert.match((await go('/quan-tri/cai-dat')).text, /name="workshop_map"/);
 });
